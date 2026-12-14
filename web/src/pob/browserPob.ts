@@ -2,8 +2,16 @@ import type { PassiveTree } from './passiveTree'
 import type { BuildSummary } from '../build/buildInsight'
 import type { MainSkillFlags } from '../build/offenceClassification'
 
+export type Comparison = {
+  status: 'UNCHANGED' | 'BUFFED' | 'NERFED' | 'CHANGED' | 'UNKNOWN' | 'REMOVED'
+  before: string[]
+  after: string[]
+}
+
+type Comparable = { reference?: string[]; comparison?: Comparison }
+
 export type BrowserInspectEntry = { id: number; title: string }
-export type BrowserEquipmentItem = {
+export type BrowserEquipmentItem = Comparable & {
   slot: string
   name: string
   baseName: string | null
@@ -18,7 +26,7 @@ export type BrowserEquipmentItem = {
   status?: string[]
   imageUrl?: string | null
 }
-export type BrowserJewelItem = {
+export type BrowserJewelItem = Comparable & {
   socket: string
   name: string
   baseName: string | null
@@ -43,7 +51,8 @@ export type BuildFactOffence = {
   modifiers: Array<{ name: string; type: string; source: string; conditional: boolean }>
 }
 
-export type BuildFactSupportGem = {
+export type BuildFactSupportGem = Comparable & {
+  effectId?: string
   name: string
   metadataId?: string
   level: number
@@ -55,7 +64,8 @@ export type BuildFactSupportGem = {
   imageUrl?: string | null
 }
 
-export type BuildFactSkill = {
+export type BuildFactSkill = Comparable & {
+  effectId?: string
   effects?: string[]
   name: string
   metadataId?: string
@@ -150,6 +160,11 @@ export type BuildFacts = {
 }
 
 export type BrowserInspectResult = {
+  sourceXml?: string
+  originalVersion?: string
+  latestVersion?: string
+  dataCommit?: string
+  historyUnavailable?: boolean
   specs: BrowserInspectEntry[]
   skillSets: BrowserInspectEntry[]
   itemSets: BrowserInspectEntry[]

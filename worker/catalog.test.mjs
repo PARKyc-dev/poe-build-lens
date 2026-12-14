@@ -36,12 +36,8 @@ test('all existing image lookups are preserved', () => {
   }
 })
 
-test('historical trees contain only the passive data for that version', () => {
-  for (const previous of ['3.27', '3.28']) {
-    const snapshot = read('data/catalog/' + previous + '/catalog.json')
-    assert.equal(snapshot.version, previous)
-    assert.ok(snapshot.entries.length > 0)
-    assert.ok(snapshot.entries.every(entry => entry.type === 'passives'))
-    assert.equal(snapshot.entries.find(entry => entry.id === '11455').nameEn, 'Chaos Inoculation')
-  }
+test('the current catalog can be built without downloading old trees', () => {
+  assert.deepEqual(manifest.trees[manifest.latestTree], [])
+  assert.deepEqual(readdirSync(new URL('data/catalog/', root)).filter(name => /^\d+\./.test(name)), [version])
+  assert.ok(catalog.entries.some(entry => entry.type === 'passives'))
 })

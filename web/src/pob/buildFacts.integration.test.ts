@@ -15,12 +15,13 @@ async function mountArchive(factory: LuaFactory, relativePath: string) {
 async function inspectFixture(name: string, transform?: (xml: string) => string, target?: string) {
   const factory = new LuaFactory(`${webRoot}/node_modules/wasmoon/dist/glue.wasm`)
   await mountArchive(factory, 'public/pob/core.zip')
-  await mountArchive(factory, 'public/pob/trees/3_13.zip')
+  const fixture = unzipSync(await readFile(`${webRoot}/pob/fixtures/3_13.zip`))
+  await factory.mountFile('TreeData/3_13/tree.lua', fixture['TreeData/3_13/tree.lua'])
   await factory.mountFile('bridge.lua', await readFile(`${webRoot}/src/pob/bridge.lua`))
   const runtime = await factory.createEngine({ functionTimeout: 20_000 })
   await runtime.doFile('bridge.lua')
   const inspectBuild = runtime.global.get('inspectBuild') as (xml: string, spec?: number, version?: string) => Promise<string>
-  const source = await readFile(`${webRoot}/pob/.cache/PathOfBuilding/spec/TestBuilds/3.13/${name}.xml`, 'utf8')
+  const source = strFromU8(fixture[`${name}.xml`])
   const xml = transform ? transform(source) : source
   try {
     return JSON.parse(await inspectBuild(xml, undefined, target))
@@ -33,7 +34,6 @@ describe('PoB BuildFacts bridge', () => {
   it('provides RF mechanics, effective supports and operation conditions from the supplied build', async () => {
     const factory = new LuaFactory(`${webRoot}/node_modules/wasmoon/dist/glue.wasm`)
     await mountArchive(factory, 'public/pob/core.zip')
-    await mountArchive(factory, 'public/pob/trees/3_29.zip')
     await factory.mountFile('bridge.lua', await readFile(`${webRoot}/src/pob/bridge.lua`))
     const runtime = await factory.createEngine({ functionTimeout: 20_000 })
     try {
@@ -66,6 +66,7 @@ describe('PoB BuildFacts bridge', () => {
 
   it('converts the active tree with PoB before calculating the build', async () => {
     const result = await inspectFixture('OccVortex', undefined, '3_29')
+    expect(result.originalVersion).toBe('3_13')
     expect(result.tree.version).toBe('3_29')
     expect(result.tree.nodes.length).toBeGreaterThan(0)
     expect(result.buildFacts.skills.length).toBeGreaterThan(0)

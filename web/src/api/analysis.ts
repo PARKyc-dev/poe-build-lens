@@ -75,7 +75,8 @@ export async function analyzeBuild(result: BrowserInspectResult): Promise<BuildA
     body: JSON.stringify({
       gameVersion: normalizeGameVersion(result.tree.version),
       buildFacts: result.buildFacts,
-    } satisfies BuildAnalysisRequest),
+    } satisfies BuildAnalysisRequest, (key, value) =>
+      ['reference', 'comparison', 'effectId'].includes(key) ? undefined : value),
   })
   const payload = await readApiResponse<BuildAnalysisResult>(response)
 
@@ -138,21 +139,18 @@ export function getGameVersions() {
   return getCatalog<string[]>('/api/game/versions')
 }
 
-export function getGameEntry(type: GameDataType, id: string, version?: string) {
-  const query = version ? '?' + new URLSearchParams({ version }) : ''
-  return getCatalog<GameEntry>(`/api/game/${type}/${encodeURIComponent(id)}${query}`)
+export function getGameEntry(type: GameDataType, id: string) {
+  return getCatalog<GameEntry>(`/api/game/${type}/${encodeURIComponent(id)}`)
 }
 
 type SearchOptions = {
   type?: GameDataType | 'autocomplete'
-  version?: string
   category?: string
   limit?: number
 }
 
-export function searchGameData(q: string, { type, version, category, limit }: SearchOptions = {}) {
+export function searchGameData(q: string, { type, category, limit }: SearchOptions = {}) {
   const query = new URLSearchParams({ q })
-  if (version) query.set('version', version)
   if (category) query.set('category', category)
   if (limit !== undefined) query.set('limit', String(limit))
   const path = type ? '/' + type : ''

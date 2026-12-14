@@ -37,7 +37,26 @@ out/
 ### VS Code ###
 .vscode/
 /docs/superpowers
+/.superpowers/
+
+### Local data and generated files
 /web/pob/.cache/
+/data/.cache/
+/data/generated/
+/data/pob/*.txt
+!/data/pob/예시 pob.txt
+/worker/.gitkeep
+node_modules/
+.vite/
+coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.coverage
+*.log
+*.hprof
+hs_err_pid*.log
 
 ### macOS ###
 .DS_Store

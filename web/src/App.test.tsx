@@ -2,6 +2,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+vi.mock('./build/snapshots', () => {
+  const entries: unknown[] = []
+  return {
+    saveSnapshot: vi.fn(async (entry) => { entries.push(entry) }),
+    listSnapshots: vi.fn(async () => entries),
+    refreshSnapshot: vi.fn(async entry => entry.result),
+  }
+})
+
 vi.mock('./pob/treeVersions', async importOriginal => ({
   ...await importOriginal<typeof import('./pob/treeVersions')>(),
   getTreeVersions: async () => ['3_29', '3_27'],
@@ -272,17 +281,35 @@ describe('build analysis', () => {
     expect(await screen.findByText(/트리 3.27/)).toBeInTheDocument()
   })
 
-  it('can search the latest catalog or a specific version', async () => {
+  it('only searches the latest game catalog', async () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: '게임 정보 검색' }))
     await user.type(screen.getByRole('searchbox'), 'chaos')
     const submit = screen.getByRole('button', { name: '검색' })
     await user.click(submit)
-    expect(searchGameData).toHaveBeenLastCalledWith('chaos', { version: undefined })
-    await user.selectOptions(screen.getByLabelText('검색 버전'), '3.28')
-    await user.click(submit)
-    expect(searchGameData).toHaveBeenLastCalledWith('chaos', { version: '3.28' })
+    expect(searchGameData).toHaveBeenLastCalledWith('chaos')
+    expect(screen.queryByLabelText('검색 버전')).not.toBeInTheDocument()
+    expect(screen.getByText(/최신.*3.29/)).toBeInTheDocument()
+  })
+
+  it('saves an imported guide and reopens it by description without another AI call', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByLabelText('검사할 PoB 코드, pobb.in 또는 XML'), 'example')
+    await user.click(screen.getByRole('button', { name: 'PoB 검사' }))
+    await user.click(await screen.findByText('빌드 저장'))
+    await user.type(screen.getByLabelText('빌드 설명'), '보스전 세팅')
+    await user.click(screen.getByRole('button', { name: '이 브라우저에 저장' }))
+    await screen.findByText('저장 완료')
+    await user.click(screen.getByRole('button', { name: '새 빌드 검사' }))
+    vi.mocked(analyzeBuild).mockClear()
+    await user.click(screen.getByRole('button', { name: '저장한 빌드' }))
+    await user.type(screen.getByRole('searchbox'), '보스전')
+    await user.click(await screen.findByRole('button', { name: /Fireball/ }))
+    expect(await screen.findByRole('main', { name: '빌드 상세' })).toBeInTheDocument()
+    expect(screen.getByText('보스전 세팅')).toBeInTheDocument()
+    expect(analyzeBuild).not.toHaveBeenCalled()
   })
 
   it('shows the current AI usage and server-configured limit', async () => {

@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest",
-    "pack:pob": "node scripts/pack-pob.mjs"
+    "pack:pob": "sh pob/fetch-pob.sh --pack"
   },
   "dependencies": {
     "fflate": "^0.8.2",

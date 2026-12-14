@@ -678,6 +678,7 @@ local function skillFacts(env)
           local source = support.srcInstance or { }
           table.insert(supports, {
             name = support.grantedEffect.name,
+            effectId = support.grantedEffect.id,
             metadataId = source.gemData and source.gemData.gameId,
             level = support.level,
             quality = support.quality,
@@ -690,6 +691,7 @@ local function skillFacts(env)
       end
       table.insert(result, {
         name = grantedEffect.name,
+        effectId = grantedEffect.id,
         metadataId = gem.gemData and gem.gemData.gameId,
         level = effect.level,
         quality = effect.quality,
@@ -989,6 +991,7 @@ function inspectBuild(xmlText, specId, targetVersion)
   activateEquippedFlasks()
   gemQualityTypes = qualityTypesFromXml(xmlText)
   if specId then build.treeTab:SetActiveSpec(specId) end
+  local originalVersion = build.spec.treeVersion
   if targetVersion and build.spec.treeVersion ~= targetVersion then
     build.treeTab:ConvertToVersion(targetVersion, true, false, true)
   end
@@ -1044,6 +1047,7 @@ function inspectBuild(xmlText, specId, targetVersion)
     end
   end
   return jsonEncode({
+    originalVersion = originalVersion,
     specs = specs,
     skillSets = entries(build.skillsTab.skillSetOrderList, build.skillsTab.skillSets),
     itemSets = entries(build.itemsTab.itemSetOrderList, build.itemsTab.itemSets),
@@ -1072,4 +1076,58 @@ function inspectBuild(xmlText, specId, targetVersion)
       links = links,
     },
   })
+end
+
+-- Read only the generated numeric data for this level. Never execute downloaded Lua.
+local function gemLevelReference(block, level, quality)
+  local levels = block:match("\n\tlevels = {(.-)\n\t},")
+  local row = levels and levels:match("%[" .. level .. "%] = { ([^\n]+)")
+  local scope = block:match('statDescriptionScope = "([^"]+)"')
+  if not row or not scope then return nil end
+  local function number(source, key)
+    return tonumber(source:match(key .. " = ([%d%.%-]+)"))
+  end
+  local function numbers(source)
+    local values = {}
+    for raw in source:gmatch("([%d%.%-]+),") do table.insert(values, tonumber(raw)) end
+    return values
+  end
+  local function field(key)
+    return block:match("\n\t" .. key .. " = {\n(.-)\n\t},") or ""
+  end
+  local function pairsOfStats(key)
+    local values = {}
+    for stat, value in field(key):gmatch('{ "([^"]+)", ([%d%.%-]+)') do
+      table.insert(values, { stat, tonumber(value) })
+    end
+    return values
+  end
+  local values = numbers(row:match("^[%d%., %-]*"))
+  values.levelRequirement = number(row, "levelRequirement")
+  values.statInterpolation = numbers(row:match("statInterpolation = {(.-)}") or "")
+  for _, mode in ipairs(values.statInterpolation) do if mode == 2 then return nil end end
+  local stats = {}
+  for stat in field("stats"):gmatch('"([^"]+)"') do table.insert(stats, stat) end
+  local definition = {
+    statDescriptionScope = scope, stats = stats, levels = { [level] = values },
+    baseEffectiveness = number(block, "baseEffectiveness"),
+    incrementalEffectiveness = number(block, "incrementalEffectiveness"),
+    qualityStats = pairsOfStats("qualityStats"), constantStats = pairsOfStats("constantStats"),
+  }
+  local lines = effectDetails({ grantedEffect = definition, level = level, quality = quality }, false)
+  local function append(label, value)
+    if value then table.insert(lines, label .. ": " .. tostring(value)) end
+  end
+  append("Mana Cost", number(row, "Mana"))
+  append("Mana Multiplier", number(row, "manaMultiplier"))
+  append("Cast Time", number(block, "castTime"))
+  append("Cooldown", number(row, "cooldown"))
+  append("Critical Strike Chance", number(row, "critChance"))
+  append("Damage Effectiveness", number(row, "damageEffectiveness"))
+  return #lines > 0 and lines or nil
+end
+
+function describeGemLevel(block, level, quality)
+  local ok, result = pcall(gemLevelReference, block, level, quality)
+  return ok and result and jsonEncode(result) or "null"
 end

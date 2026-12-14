@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import { SaveBuild, SavedBuilds } from './build/SavedBuilds'
+import { refreshSnapshot, type Snapshot } from './build/snapshots'
 import { BuildDetailPage } from './build/BuildDetailPage'
 import { BuildLoadingPage } from './build/BuildLoadingPage'
 import { AnalysisPreviewPage } from './build/AnalysisPreviewPage'
@@ -40,7 +42,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 }
 
 function BuildAnalysisApp() {
-  const [searching, setSearching] = useState(false)
+  const [mode, setMode] = useState<'inspect' | 'search' | 'saved'>('inspect')
+  const [opened, setOpened] = useState<Snapshot | null>(null)
+  const [stale, setStale] = useState(false)
   const [treeVersions, setTreeVersions] = useState<string[] | null>(null)
   const [treeVersion, setTreeVersion] = useState('')
   const [inspectInput, setInspectInput] = useState('')
@@ -82,11 +86,33 @@ function BuildAnalysisApp() {
     }
   }
 
+  async function openSaved(entry: Snapshot) {
+    setIsInspecting(true)
+    setOpened(entry)
+    setStale(false)
+    try {
+      setInspectResult(await refreshSnapshot(entry))
+    } catch {
+      setInspectResult(entry.result)
+      setStale(true)
+    } finally {
+      setAnalysisResult(entry.analysis)
+      setIsInspecting(false)
+    }
+  }
+
   if (inspectResult && analysisResult) {
     return <AppLayout><BuildDetailPage result={inspectResult} analysis={analysisResult} onNewInspection={() => {
+      setOpened(null)
       setInspectResult(null)
       setAnalysisResult(null)
-    }} /></AppLayout>
+    }}>
+      {opened ? <section className="guide-box">
+        <h2>{opened.title}</h2>
+        <p>{opened.description}</p>
+        {stale && <p role="alert">최신 데이터를 확인하지 못했습니다. 비교 결과는 저장 시점 기준입니다.</p>}
+      </section> : <SaveBuild result={inspectResult} analysis={analysisResult} />}
+    </BuildDetailPage></AppLayout>
   }
 
   if (isInspecting) {
@@ -99,7 +125,7 @@ function BuildAnalysisApp() {
         <div className="hero-content">
           <p className="eyebrow">PATH OF BUILDING WORKBENCH</p>
           <h1>PoE <span>Lens</span></h1>
-          <p className="hero-copy">{searching ? '장비, 젬, 패시브, 옵션을 버전별로 찾아보세요.' : '빌드 코드를 붙여 넣어 설정과 장비 구성을 확인하세요.'}</p>
+          <p className="hero-copy">{mode === 'saved' ? '저장한 빌드를 이름, 설명, 주력 스킬로 찾아보세요.' : mode === 'search' ? '최신 장비, 젬, 패시브, 옵션을 찾아보세요.' : '빌드 코드를 붙여 넣어 설정과 장비 구성을 확인하세요.'}</p>
         </div>
         <div className={`engine-status is-${workerStatus}`} aria-label={`PoB 엔진 상태: ${workerStatusDescription[workerStatus]}`} aria-live="polite">
           <span className="status-dot" />
@@ -112,10 +138,11 @@ function BuildAnalysisApp() {
       </header>
 
       <div className="mode-switch">
-        <button aria-pressed={!searching} onClick={() => setSearching(false)}>빌드 분석</button>
-        <button aria-pressed={searching} onClick={() => setSearching(true)}>게임 정보 검색</button>
+        <button aria-pressed={mode === 'inspect'} onClick={() => setMode('inspect')}>빌드 분석</button>
+        <button aria-pressed={mode === 'search'} onClick={() => setMode('search')}>게임 정보 검색</button>
+        <button aria-pressed={mode === 'saved'} onClick={() => setMode('saved')}>저장한 빌드</button>
       </div>
-      {searching ? <GameSearch /> : <section className="inspect-search" aria-label="PoB 검사">
+      {mode === 'saved' ? <SavedBuilds onOpen={openSaved} /> : mode === 'search' ? <GameSearch /> : <section className="inspect-search" aria-label="PoB 검사">
         <form onSubmit={inspect}>
           <div className="version-row">
             <label htmlFor="tree-version">빌드 트리 버전</label>

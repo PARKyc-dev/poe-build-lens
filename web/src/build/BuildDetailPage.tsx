@@ -1,3 +1,4 @@
+import { VersionComparison } from './VersionComparison'
 import { useState, type FocusEvent, type MouseEvent } from 'react'
 import { EquipmentSection } from './EquipmentSection'
 import { PassiveSection } from './PassiveSection'
@@ -26,7 +27,8 @@ function ActiveEntry({ values, activeId }: { values: BrowserInspectResult['specs
   return <>{values.find((value) => value.id === activeId)?.title ?? '기본 설정'}</>
 }
 
-export function BuildDetailPage({ result, analysis, onNewInspection }: {
+export function BuildDetailPage({ result, analysis, onNewInspection, children }: {
+  children?: React.ReactNode
   result: BrowserInspectResult
   analysis: BuildAnalysisResult
   onNewInspection: () => void
@@ -41,6 +43,8 @@ export function BuildDetailPage({ result, analysis, onNewInspection }: {
 
   return <main className="build-detail" aria-label="빌드 상세">
     <header className="detail-header"><div><p className="eyebrow">POE LENS · BUILD INSIGHT</p><h1>{result.activeSkillName ?? '분석 중인 빌드'} <span>Insight</span></h1><p className="detail-subtitle"><ActiveEntry values={result.specs} activeId={result.activeSpec} /> · 트리 {treeLabel(result.tree.version)} · PoB 헤드리스 분석</p></div><button type="button" className="secondary-button" onClick={onNewInspection}>새 빌드 검사</button></header>
+    {children}
+    <VersionComparison result={result} />
     <div className="detail-grid">
       <section className="insight-panel" aria-labelledby="insight-title">
         <p className="section-kicker">BUILD INSIGHT</p><h2 id="insight-title">빌드 메커니즘 요약</h2>

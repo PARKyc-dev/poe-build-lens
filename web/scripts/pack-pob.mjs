@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { zipSync } from 'fflate'
 
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const pobRoot = join(webRoot, 'pob/.cache/PathOfBuilding')
+const pobRoot = process.argv[2] ?? join(webRoot, 'pob/.cache/PathOfBuilding')
 const outputRoot = join(webRoot, 'public/pob')
 const lock = Object.fromEntries((await readFile(join(webRoot, 'pob/pob.lock'), 'utf8'))
   .trim().split('\n').map((line) => line.split('=')))
@@ -22,7 +22,7 @@ async function filesAt(root, current = root) {
 
 async function makeArchive(files) {
   const entries = await Promise.all(files.map(async ({ path, target }) => [target, new Uint8Array(await readFile(path))]))
-  return zipSync(Object.fromEntries(entries), { level: 9 })
+  return zipSync(Object.fromEntries(entries), { level: 9, mtime: new Date(2000, 0, 1) })
 }
 
 function descriptor(path, bytes) {
@@ -50,46 +50,29 @@ const coreFiles = [
   { path: join(sourceRoot, 'TreeData/legion/tree-legion.lua'), target: 'TreeData/legion/tree-legion.lua' },
 ]
 
-await rm(outputRoot, { recursive: true, force: true })
-await mkdir(join(outputRoot, 'trees'), { recursive: true })
-
 const core = await makeArchive(coreFiles)
-await writeFile(join(outputRoot, 'core.zip'), core)
-
 const trees = {}
+const upstream = lock.POB_REPOSITORY.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace(/\.git$/, '')
 for (const entry of await readdir(join(sourceRoot, 'TreeData'), { withFileTypes: true })) {
   if (!entry.isDirectory() || entry.name === 'legion') continue
-  const treeRoot = join(sourceRoot, 'TreeData', entry.name)
-  const treeFile = join(treeRoot, 'tree.lua')
-  try {
-    await stat(treeFile)
-  } catch {
-    continue
+  const key = entry.name
+  const files = await readdir(join(sourceRoot, 'TreeData', key))
+  if (!files.includes('tree.lua')) continue
+  trees[key] = []
+  if (key === latestTree) continue
+  for (const file of ['tree.lua', 'sprites.lua']) {
+    if (!files.includes(file)) continue
+    const path = `TreeData/${key}/${file}`
+    const url = `${upstream}/${lock.POB_COMMIT}/src/${path}`
+    trees[key].push({ path, ...descriptor(url, await readFile(join(sourceRoot, path))) })
   }
-  const treeFiles = [{ path: treeFile, target: relative(sourceRoot, treeFile) }]
-  const spriteFile = join(treeRoot, 'sprites.lua')
-  try {
-    await stat(spriteFile)
-    treeFiles.push({ path: spriteFile, target: relative(sourceRoot, spriteFile) })
-  } catch {}
-  for (const shared of [
-    join(sourceRoot, 'TreeData/3_19/Assets.lua'),
-    join(sourceRoot, 'TreeData/legion/tree-legion.lua'),
-  ]) {
-    try {
-      await stat(shared)
-      treeFiles.push({ path: shared, target: relative(sourceRoot, shared) })
-    } catch {}
-  }
-  const bytes = await makeArchive(treeFiles)
-  const file = `trees/${entry.name}.zip`
-  await writeFile(join(outputRoot, file), bytes)
-  trees[entry.name] = descriptor(`/pob/${file}`, bytes)
 }
 
+await mkdir(outputRoot, { recursive: true })
+await writeFile(join(outputRoot, 'core.zip'), core)
 await cp(join(pobRoot, 'LICENSE.md'), join(outputRoot, 'LICENSE.md'))
 await writeFile(join(outputRoot, 'manifest.json'), JSON.stringify({
-  schemaVersion: 1,
+  schemaVersion: 2,
   pobTag: lock.POB_TAG,
   pobCommit: lock.POB_COMMIT,
   sourceLicense: '/pob/LICENSE.md',

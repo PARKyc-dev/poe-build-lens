@@ -17,7 +17,7 @@ public class GameDataService {
     }
 
     public List<String> versions() {
-        return repository.versions();
+        return repository.versions().stream().limit(1).toList();
     }
 
     private String resolveVersion(String version) {

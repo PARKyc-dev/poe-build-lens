@@ -47,7 +47,6 @@ for (const file of readdirSync(resolve(root, assets)).sort()) {
 }
 
 const core = archive(manifest.core)
-const historical = new Map()
 const lua = await new LuaFactory().createEngine()
 try {
   // Only load the three data tables, never the PoB application or user builds.
@@ -74,9 +73,7 @@ try {
     })
   }
 
-  async function passiveNodes(key) {
-    const trees = archive(manifest.trees[key])
-    return project(trees['TreeData/' + key + '/tree.lua'], `
+  const nodes = await project(core['TreeData/' + tree + '/tree.lua'], `
     local out = {}
     for _, node in pairs(data.nodes) do
       if node.skill and node.name and node.name ~= "" then
@@ -86,19 +83,8 @@ try {
       end
     end
     return out`)
-  }
-
-  for (const [id, node] of Object.entries(await passiveNodes(tree))) {
+  for (const [id, node] of Object.entries(nodes)) {
     add('passives', id, node.name, node.category, { description: node.stats })
-  }
-
-  for (const previous of json('data/catalog/passive-only.json')) {
-    if (previous === version) throw new Error('Latest version must include the full catalog')
-    const nodes = await passiveNodes(previous.replace('.', '_'))
-    historical.set(previous, Object.entries(nodes).map(([id, node]) => ({
-      type: 'passives', id, nameEn: node.name, category: node.category, source: 'pob', description: node.stats,
-      nameKo: aliases['passives/' + id] ?? null,
-    })))
   }
 
   const mods = await project(core['Data/ModExplicit.lua'], `
@@ -129,10 +115,8 @@ function publish(file, contents) {
   }
 }
 
-for (const [snapshotVersion, records] of [[version, entries], ...historical]) {
-  const rows = records.map(entry => JSON.stringify(entry)).join(',\n')
-  const header = JSON.stringify({ version: snapshotVersion, pobCommit: manifest.pobCommit })
-  publish(resolve(dir, snapshotVersion, 'catalog.json'), header.slice(0, -1) + ',"entries":[\n' + rows + '\n]}\n')
-  console.log(snapshotVersion, records.length, 'entries')
-}
+const rows = entries.map(entry => JSON.stringify(entry)).join(',\n')
+const header = JSON.stringify({ version, pobCommit: manifest.pobCommit })
+publish(resolve(dir, version, 'catalog.json'), header.slice(0, -1) + ',"entries":[\n' + rows + '\n]}\n')
+console.log(version, entries.length, 'entries')
 publish(resolve(dir, 'icons.json'), JSON.stringify(icons, null, 2) + '\n')

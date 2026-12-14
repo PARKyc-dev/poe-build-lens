@@ -1,3 +1,4 @@
+import { ChangeBadge } from './VersionComparison'
 import { useState } from 'react'
 import type { BuildFactSkill, BuildFactSupportGem, BrowserInspectResult } from '../pob/browserPob'
 import './SkillGemSection.css'
@@ -6,6 +7,17 @@ function gemMeta(gem: Pick<BuildFactSkill | BuildFactSupportGem, 'level' | 'qual
   const quality = gem.quality > 0 ? ` · 퀄리티 ${gem.quality}%` : ''
   const qualityType = gem.qualityType && gem.qualityType !== 'Default' ? ` · ${gem.qualityType}` : ''
   return `레벨 ${gem.level}${quality}${qualityType}`
+}
+
+function GemReference({ gem }: { gem: BuildFactSkill | BuildFactSupportGem }) {
+  if (!gem.comparison) return null
+  return <>
+    <ChangeBadge change={gem.comparison} />
+    {gem.reference?.length ? <details className="gem-reference">
+      <summary>당시 효과</summary>
+      {gem.reference.map((line, index) => <p key={index}>{line}</p>)}
+    </details> : null}
+  </>
 }
 
 function GemImage({ gem, active = false }: { gem: Pick<BuildFactSkill | BuildFactSupportGem, 'name' | 'imageUrl'>, active?: boolean }) {
@@ -51,7 +63,7 @@ export function SkillGemSection({ result }: { result: BrowserInspectResult }) {
       return <article className="skill-gem-group" role="group" aria-label={`${skill.name} 연결 그룹`} key={`${skill.name}-${index}`}>
         <div className="active-gem">
           <GemImage gem={skill} active />
-          <div><small>활성 스킬</small><strong>{skill.name}</strong><span>{gemMeta(skill)}</span></div>
+          <div><small>활성 스킬</small><strong>{skill.name}</strong><span>{gemMeta(skill)}</span><GemReference gem={skill} /></div>
         </div>
         {supports.length > 0 ? <ul aria-label={`${skill.name}에 연결된 보조 젬`}>{supports.map((support, supportIndex) => <li key={`${support.name}-${supportIndex}`}>
           <span className="gem-link" aria-hidden="true">＋</span>
@@ -59,7 +71,7 @@ export function SkillGemSection({ result }: { result: BrowserInspectResult }) {
           <div className="gem-copy">
             <small>보조 젬{support.awakened && <b>각성</b>}</small>
             <strong>{support.name}</strong>
-            <span>{gemMeta(support)}</span>
+            <span>{gemMeta(support)}</span><GemReference gem={support} />
           </div>
         </li>)}</ul> : <p className="unlinked-gem">연결된 보조 젬이 없습니다.</p>}
       </article>

@@ -3,41 +3,20 @@
 import { unzipSync } from 'fflate'
 import { LuaFactory } from 'wasmoon'
 
+import { referenceReader } from './references'
+import { fetchVerified, loadTrees, type Manifest } from './treeAssets'
 import bridgeSource from './bridge.lua?raw'
-import type { BuildSummary } from '../build/buildInsight'
-import type { MainSkillFlags } from '../build/offenceClassification'
-import type { PassiveTree } from './passiveTree'
-import type { BrowserJewelItem, BrowserSkillTooltip, BuildFacts } from './browserPob'
+import type { BrowserInspectResult } from './browserPob'
 import { resolvePobInput } from './pobInput'
 import { resolveItemImage } from './itemAssetResolver'
 import { resolveGemImage } from './gemAssetResolver'
 
-type InspectEntry = { id: number; title: string }
-type EquipmentItem = { slot: string; name: string; baseName: string | null; rarity: string; modifiers: string[]; imageUrl?: string | null }
-type BrowserInspectResult = {
-  specs: InspectEntry[]
-  skillSets: InspectEntry[]
-  itemSets: InspectEntry[]
-  activeSpec: number
-  activeSkillSet: number
-  activeItemSet: number
-  activeSkillName: string | null
-  mainSkillFlags: MainSkillFlags | null
-  skillTooltips: BrowserSkillTooltip[]
-  buildFacts: BuildFacts
-  summary: BuildSummary
-  equipment: EquipmentItem[]
-  jewels: BrowserJewelItem[]
-  tree: PassiveTree
-}
-type Asset = { url: string; byteSize: number; sha256: string }
-type Manifest = { latestTree: string; core: Asset; trees: Record<string, Asset> }
 type Request = { type: 'inspect'; requestId: number; input: string; targetVersion?: string }
 type Response =
   | { type: 'analyzed'; requestId: number; result: BrowserInspectResult }
   | { type: 'error'; requestId: number; message: string }
 
-let cachedEngine: { key: string; runtime: ReturnType<LuaFactory['createEngine']> } | undefined
+let cachedEngine: { key: string; runtime: Promise<{ lua: Awaited<ReturnType<LuaFactory['createEngine']>>; references: ReturnType<typeof referenceReader> }> } | undefined
 let manifestPromise: Promise<Manifest> | undefined
 
 async function decodeInput(input: string): Promise<string> {
@@ -48,23 +27,13 @@ async function decodeInput(input: string): Promise<string> {
   return new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('deflate'))).text()
 }
 
-async function verify(asset: Asset, bytes: Uint8Array) {
-  if (bytes.byteLength !== asset.byteSize) throw new Error('PoB 자산 크기가 일치하지 않습니다.')
-  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.slice().buffer))]
-    .map((value) => value.toString(16).padStart(2, '0')).join('')
-  if (hash !== asset.sha256) throw new Error('PoB 자산 무결성 검증에 실패했습니다.')
-}
-
-async function mountArchive(factory: LuaFactory, asset: Asset) {
-  const bytes = new Uint8Array(await (await fetch(asset.url)).arrayBuffer())
-  await verify(asset, bytes)
-  await Promise.all(Object.entries(unzipSync(bytes)).map(([path, content]) => factory.mountFile(path, content)))
-}
-
 async function manifest() {
   manifestPromise ??= fetch('/pob/manifest.json').then(async (response) => {
     if (!response.ok) throw new Error('PoB 자산 목록을 불러올 수 없습니다.')
     return response.json() as Promise<Manifest>
+  }).catch(error => {
+    manifestPromise = undefined
+    throw error
   })
   return manifestPromise
 }
@@ -83,18 +52,18 @@ async function engine(versions: string[]) {
   if (cachedEngine?.key === key) return cachedEngine.runtime
   const runtime = (async () => {
     const factory = new LuaFactory(new URL('../../node_modules/wasmoon/dist/glue.wasm', import.meta.url).href)
-    await mountArchive(factory, currentManifest.core)
-    for (const treeVersion of required) {
-      const asset = Object.hasOwn(currentManifest.trees, treeVersion) && currentManifest.trees[treeVersion]
-      if (!asset) throw new Error(`PoB 트리 데이터 ${treeVersion}을 지원하지 않습니다.`)
-      await mountArchive(factory, asset)
-    }
+    const core = unzipSync(await fetchVerified(currentManifest.core))
+    await Promise.all(Object.entries(core).map(([path, bytes]) => factory.mountFile(path, bytes)))
+    await loadTrees(currentManifest, required, (path, bytes) => factory.mountFile(path, bytes))
     await factory.mountFile('bridge.lua', bridgeSource)
     const created = await factory.createEngine()
     await created.doFile('bridge.lua')
-    return created
+    return { lua: created, references: referenceReader(core, created.global.get('describeGemLevel')) }
   })()
   cachedEngine = { key, runtime }
+  runtime.catch(() => {
+    if (cachedEngine?.runtime === runtime) cachedEngine = undefined
+  })
   return runtime
 }
 
@@ -104,7 +73,7 @@ async function inspect(input: string, targetVersion?: string): Promise<BrowserIn
   const versions = treeVersionsFromXml(xml)
   if (targetVersion) versions.push(targetVersion)
   const runtime = await engine(versions)
-  const load = runtime.global.get('inspectBuild') as (xml: string, spec?: number, target?: string) => string
+  const load = runtime.lua.global.get('inspectBuild') as (xml: string, spec?: number, target?: string) => string
   const result = JSON.parse(await load(xml, undefined, targetVersion)) as BrowserInspectResult
   if (targetVersion && result.tree.version !== targetVersion) throw new Error('선택한 트리 버전으로 변환하지 못했습니다.')
   result.equipment = result.equipment.map((item) => ({ ...item, imageUrl: resolveItemImage(item) }))
@@ -114,6 +83,11 @@ async function inspect(input: string, targetVersion?: string): Promise<BrowserIn
     imageUrl: resolveGemImage(skill.metadataId),
     supports: skill.supports.map((support) => ({ ...support, imageUrl: resolveGemImage(support.metadataId) })),
   }))
+  const assets = await manifest()
+  result.sourceXml = xml
+  result.latestVersion = assets.latestTree
+  result.dataCommit = assets.pobCommit
+  await runtime.references(result, assets.latestTree)
   return result
 }
 

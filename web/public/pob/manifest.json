@@ -1,219 +1,437 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "pobTag": "v2.67.2",
   "pobCommit": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478",
   "sourceLicense": "/pob/LICENSE.md",
   "core": {
     "url": "/pob/core.zip",
     "byteSize": 7467447,
-    "sha256": "6aabfa1f34ffbc4cbf7e06f16da77c20973b6ea377b41c9d05cf6ee46c64c96c"
+    "sha256": "8ccd991a7c4efbb8a0d343ac936ee7830288dd15b562e1c560e5cfa6cf990f00"
   },
   "latestTree": "3_29",
   "trees": {
-    "2_6": {
-      "url": "/pob/trees/2_6.zip",
-      "byteSize": 173243,
-      "sha256": "9da22ad1bfc817f4fa5f5c63321588c7a10102c0c958ee0d17b3eadb9aca954e"
-    },
-    "3_10": {
-      "url": "/pob/trees/3_10.zip",
-      "byteSize": 294460,
-      "sha256": "3fc5d5bfc31d9ec5348c05d8ff2f9514d70cb2f3ba6fffa9e51aa324274fd985"
-    },
-    "3_11": {
-      "url": "/pob/trees/3_11.zip",
-      "byteSize": 305807,
-      "sha256": "9a416424bac00693cae9f613377c54d375a5ffa555e4db939b2768e8c87dffa8"
-    },
-    "3_12": {
-      "url": "/pob/trees/3_12.zip",
-      "byteSize": 307807,
-      "sha256": "365ea6e5556237985e74b5dd3fbcb0c08416feac7dea0cbe790bd106afcd7833"
-    },
-    "3_13": {
-      "url": "/pob/trees/3_13.zip",
-      "byteSize": 304624,
-      "sha256": "12d99dc5590fbc89ec2641e630dc51cbc59bf5acb7737c3525febbe59c47723a"
-    },
-    "3_14": {
-      "url": "/pob/trees/3_14.zip",
-      "byteSize": 310779,
-      "sha256": "ad01d24fdd50383a6a73631ed3c5cba1164eb57189753bab9df253bd143b9719"
-    },
-    "3_15": {
-      "url": "/pob/trees/3_15.zip",
-      "byteSize": 311771,
-      "sha256": "cc786fd3e2d2342a48e2745f6a79770b4c0857b9f6fefbf014f515c1d31cdbf1"
-    },
-    "3_16": {
-      "url": "/pob/trees/3_16.zip",
-      "byteSize": 370094,
-      "sha256": "88e27ddcca4a59198ec199a9e6bd5384ef3fda2fc1750e08b511fa33805f6c05"
-    },
-    "3_17": {
-      "url": "/pob/trees/3_17.zip",
-      "byteSize": 360927,
-      "sha256": "e88f827f2bc33d10ce4d20d68dbe12664be4b199c150d0a661faf2f130d87a86"
-    },
-    "3_18": {
-      "url": "/pob/trees/3_18.zip",
-      "byteSize": 364858,
-      "sha256": "3aa62851e94d6e2bfd17c03c92fb734e5fe68e81873c98d9a2307ef10fb8d22f"
-    },
-    "3_19": {
-      "url": "/pob/trees/3_19.zip",
-      "byteSize": 357489,
-      "sha256": "cc2a98b6235aa6da99cbb475fd8df953b14059fbcae07adb8917fa5d4d029b2d"
-    },
-    "3_20": {
-      "url": "/pob/trees/3_20.zip",
-      "byteSize": 358941,
-      "sha256": "5a85efb42e9c36b39f8934a5376086c671fd41ffa0bbdba9c60e9af76a10e45e"
-    },
-    "3_21": {
-      "url": "/pob/trees/3_21.zip",
-      "byteSize": 373971,
-      "sha256": "983ebf735b8336cbac547a7e0cde993d5f72e07ad5e973771f3ec4eb1c8fa021"
-    },
-    "3_22": {
-      "url": "/pob/trees/3_22.zip",
-      "byteSize": 378469,
-      "sha256": "1c4a9cef4a1a730e910af2ef19c4897e8b9ea02d6498897c433fd7b00ea3b8e2"
-    },
-    "3_22_ruthless": {
-      "url": "/pob/trees/3_22_ruthless.zip",
-      "byteSize": 375747,
-      "sha256": "80cfad2f7a33c50e4faa3e3e9a965615b13d38d6af8cc6c53c2f377bf5db4f3f"
-    },
-    "3_23": {
-      "url": "/pob/trees/3_23.zip",
-      "byteSize": 385974,
-      "sha256": "77d70596b265ce960ffe10197f338cede3f79e320c48a01101d39b2b6ed08d87"
-    },
-    "3_23_ruthless": {
-      "url": "/pob/trees/3_23_ruthless.zip",
-      "byteSize": 383361,
-      "sha256": "c2764081d3554c6e5d6bac2c3735064ea7eb11f1d93cbf9431af14785beef767"
-    },
-    "3_24": {
-      "url": "/pob/trees/3_24.zip",
-      "byteSize": 386696,
-      "sha256": "9cefb0be82c03ea5f9202c277674c5f82f38a7e9dccd67239f8634fbc0608e22"
-    },
-    "3_24_ruthless": {
-      "url": "/pob/trees/3_24_ruthless.zip",
-      "byteSize": 384157,
-      "sha256": "722e42a0288a3c2880a86d88d3a97d8d4c59f9b0a11981c8f7ab8b8c351aa7d1"
-    },
-    "3_25": {
-      "url": "/pob/trees/3_25.zip",
-      "byteSize": 317570,
-      "sha256": "e0b768b8474f6baffcd486fb1519b4496064bfa9b00b3c843b01467ee902f177"
-    },
-    "3_25_alternate": {
-      "url": "/pob/trees/3_25_alternate.zip",
-      "byteSize": 316256,
-      "sha256": "82273245ac1a209c4fb218ad70b54f98fab4b48f6283525b5128424a7ac936ef"
-    },
-    "3_25_ruthless": {
-      "url": "/pob/trees/3_25_ruthless.zip",
-      "byteSize": 315537,
-      "sha256": "916fd023f349b26c0c4bc8853a3e1eacddd3cd8d048e18579b2a2de6992e798e"
-    },
-    "3_25_ruthless_alternate": {
-      "url": "/pob/trees/3_25_ruthless_alternate.zip",
-      "byteSize": 316271,
-      "sha256": "2961b5d4d125aa28f608fe3f2e31aa482fa96cd94511039fd1a7f55c4679afcb"
-    },
-    "3_26": {
-      "url": "/pob/trees/3_26.zip",
-      "byteSize": 320839,
-      "sha256": "ba58c802516a1d50709b8e4adfd74c3cf62c153d5de37c7f8a2722c658619486"
-    },
-    "3_26_alternate": {
-      "url": "/pob/trees/3_26_alternate.zip",
-      "byteSize": 317395,
-      "sha256": "579061d5948535eebeea7d359bc164a0f68c2ad32803fb1ad8636dcbfd203987"
-    },
-    "3_26_ruthless": {
-      "url": "/pob/trees/3_26_ruthless.zip",
-      "byteSize": 318871,
-      "sha256": "83c0a056e85d1ae3550e0e5b5801a167edab785261ab839699cb6d7bf8b9f7ea"
-    },
-    "3_26_ruthless_alternate": {
-      "url": "/pob/trees/3_26_ruthless_alternate.zip",
-      "byteSize": 317416,
-      "sha256": "828c33d01ae1daef29b167799cc2a33f16f450d0880c1403b52d930b9e4cbcaf"
-    },
-    "3_27": {
-      "url": "/pob/trees/3_27.zip",
-      "byteSize": 335617,
-      "sha256": "a57e5874fd30f942f3fc38f65ebbb0d134df67317cebda5dadfc6a57028f72d9"
-    },
-    "3_27_alternate": {
-      "url": "/pob/trees/3_27_alternate.zip",
-      "byteSize": 332983,
-      "sha256": "1621489e057f2b33164c9d649bc5ef8929b41808a86fedc684afaa97871b3b84"
-    },
-    "3_27_ruthless": {
-      "url": "/pob/trees/3_27_ruthless.zip",
-      "byteSize": 333812,
-      "sha256": "651d9cf85c65b1322a877738f497515a08d3e95c7280599205aaac622cdcd05a"
-    },
-    "3_27_ruthless_alternate": {
-      "url": "/pob/trees/3_27_ruthless_alternate.zip",
-      "byteSize": 332999,
-      "sha256": "5d5e3371a9da9120a524c99874f43a931374d6967bc90dda1cb093310652b7d6"
-    },
-    "3_28": {
-      "url": "/pob/trees/3_28.zip",
-      "byteSize": 342459,
-      "sha256": "d7a448a0fd7d83a1effc2f2d0fc044698561b05f6ff2c8a30bda10a15495a104"
-    },
-    "3_28_alternate": {
-      "url": "/pob/trees/3_28_alternate.zip",
-      "byteSize": 334692,
-      "sha256": "a0cf4d7a6d1fb9f8192901f7f80486f375b6f9c0b793f3568fcad6310ca1f9bb"
-    },
-    "3_28_ruthless": {
-      "url": "/pob/trees/3_28_ruthless.zip",
-      "byteSize": 340597,
-      "sha256": "54d6eb99939ee0b4d518036cdd05dd237567b344f399a58e5615b54e39c4d791"
-    },
-    "3_28_ruthless_alternate": {
-      "url": "/pob/trees/3_28_ruthless_alternate.zip",
-      "byteSize": 334708,
-      "sha256": "b1a0bc3ca965cbc0b21163f468169caf09c72fdde384eb7c537eb54eb4c149d0"
-    },
-    "3_29": {
-      "url": "/pob/trees/3_29.zip",
-      "byteSize": 349526,
-      "sha256": "d596eb2091b1b724a1455934a2870722ee3addd37907888adb48881f3388b2e8"
-    },
-    "3_29_ruthless": {
-      "url": "/pob/trees/3_29_ruthless.zip",
-      "byteSize": 347746,
-      "sha256": "2b124b6c1575496c6c72453650f509b37edfed61c6f030d1c3cc7ceae35f2af9"
-    },
-    "3_6": {
-      "url": "/pob/trees/3_6.zip",
-      "byteSize": 196553,
-      "sha256": "3783fac63bf9716a961916e9fae32793bf2f6904201d35cffc8e2db163e2948d"
-    },
-    "3_7": {
-      "url": "/pob/trees/3_7.zip",
-      "byteSize": 206507,
-      "sha256": "916c5bfc56c9258d6df45131d70a66b2228480261eb2ef71852ff5ed0843e0d5"
-    },
-    "3_8": {
-      "url": "/pob/trees/3_8.zip",
-      "byteSize": 213691,
-      "sha256": "5e01c6779315ba3414251fdcba0f72c78adb75c40ee624243f681e7c00ad5f08"
-    },
-    "3_9": {
-      "url": "/pob/trees/3_9.zip",
-      "byteSize": 216322,
-      "sha256": "d2d3c28226c0a8c956f6dc4a8273d793b1cacb28238417a283ce3b28a859bbba"
-    }
+    "2_6": [
+      {
+        "path": "TreeData/2_6/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/2_6/tree.lua",
+        "byteSize": 1386061,
+        "sha256": "37c309861fb93aaf49070cfb0943104af92c3c12ff9be496d3def192d6d74d3f"
+      }
+    ],
+    "3_10": [
+      {
+        "path": "TreeData/3_10/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_10/tree.lua",
+        "byteSize": 3590260,
+        "sha256": "ec0b03514ff2180531f0c53633f5c98be94b67b3d4b79d545565ffcfd97478ce"
+      }
+    ],
+    "3_11": [
+      {
+        "path": "TreeData/3_11/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_11/tree.lua",
+        "byteSize": 3769336,
+        "sha256": "4c37bd78007cc3338f961dc36ea3813b591b66e8cd50ac151ee1c04cb6faebdb"
+      }
+    ],
+    "3_12": [
+      {
+        "path": "TreeData/3_12/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_12/tree.lua",
+        "byteSize": 3795012,
+        "sha256": "586d01bc8267aee7ebe1445bdfce8ce5f35c505a32b13fc4d10d558dce28bd33"
+      }
+    ],
+    "3_13": [
+      {
+        "path": "TreeData/3_13/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_13/tree.lua",
+        "byteSize": 3795676,
+        "sha256": "43f749edb773b98d8570ac8176be0d5b46ef612b879c68803c2e4eda82891100"
+      }
+    ],
+    "3_14": [
+      {
+        "path": "TreeData/3_14/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_14/tree.lua",
+        "byteSize": 3831001,
+        "sha256": "74371fa79f5352c766e1a7d6a7a0260e201ce749fd06fd6db699325dd394120a"
+      }
+    ],
+    "3_15": [
+      {
+        "path": "TreeData/3_15/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_15/tree.lua",
+        "byteSize": 3844391,
+        "sha256": "a0fda726bdb6e82d6a4fc14f69bdef7f75105cd0c7867cac335cf9426a5bb30e"
+      }
+    ],
+    "3_16": [
+      {
+        "path": "TreeData/3_16/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_16/tree.lua",
+        "byteSize": 4530300,
+        "sha256": "175a7d5f9839c72ff5602dd6bcb352899149a9360e1ba355644968e16af96bee"
+      }
+    ],
+    "3_17": [
+      {
+        "path": "TreeData/3_17/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_17/tree.lua",
+        "byteSize": 4530783,
+        "sha256": "cc81bb942fdad4a44695833e6e8f0d542b7678e4d5c34aaae7b8d77c5ff510e6"
+      }
+    ],
+    "3_18": [
+      {
+        "path": "TreeData/3_18/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_18/tree.lua",
+        "byteSize": 4617696,
+        "sha256": "b1afc48c73f6ce534f7758128293fdc44d89e2d7e0bcfebe0588c4756d4fb555"
+      }
+    ],
+    "3_19": [
+      {
+        "path": "TreeData/3_19/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_19/tree.lua",
+        "byteSize": 4637486,
+        "sha256": "b2ecbfe2f5fa4ef647e481d9736731b859ab6568f3fbdadb2bc9adbaf2a0017d"
+      }
+    ],
+    "3_20": [
+      {
+        "path": "TreeData/3_20/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_20/tree.lua",
+        "byteSize": 4695076,
+        "sha256": "128521610806bd22ca88568ce24d2cd50c03cbff44ee16f3e327ab4d91ad4d09"
+      }
+    ],
+    "3_21": [
+      {
+        "path": "TreeData/3_21/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_21/tree.lua",
+        "byteSize": 4840353,
+        "sha256": "0b83d283d44d641587ab03362ebba5ca35fd0b4e2a0ec8ef4a822dd0e9ebca93"
+      }
+    ],
+    "3_22": [
+      {
+        "path": "TreeData/3_22/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_22/tree.lua",
+        "byteSize": 4911180,
+        "sha256": "f4b52b2e9cd4b53836274743397d3d5c59b3c3bc8af27f95b6bf0525433c31e9"
+      }
+    ],
+    "3_22_ruthless": [
+      {
+        "path": "TreeData/3_22_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_22_ruthless/tree.lua",
+        "byteSize": 4898173,
+        "sha256": "7bc2c21662c2381a118eeea937e111714f4fb2698a7bfc01d914de7cfd1eb068"
+      }
+    ],
+    "3_23": [
+      {
+        "path": "TreeData/3_23/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_23/tree.lua",
+        "byteSize": 5008734,
+        "sha256": "67e24b324c0e9a65935cbe4b71c1281c139e39c4c89fe3714b0ea442aa960395"
+      }
+    ],
+    "3_23_ruthless": [
+      {
+        "path": "TreeData/3_23_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_23_ruthless/tree.lua",
+        "byteSize": 4995779,
+        "sha256": "19ff565a50308f07d5594f4d832d44881466e2385f8157c6422313945a6e06dc"
+      }
+    ],
+    "3_24": [
+      {
+        "path": "TreeData/3_24/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_24/tree.lua",
+        "byteSize": 5010347,
+        "sha256": "969eecd9cbb72c98504305ee6add470a9235ae683eaf3fa6980e8d8e0a041eb0"
+      }
+    ],
+    "3_24_ruthless": [
+      {
+        "path": "TreeData/3_24_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_24_ruthless/tree.lua",
+        "byteSize": 4997675,
+        "sha256": "bc1a83a6840226f4fa60683d4b5272ffc8f0587e82cb426f35cb8d6f1e9a4c2c"
+      }
+    ],
+    "3_25": [
+      {
+        "path": "TreeData/3_25/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25/tree.lua",
+        "byteSize": 2707471,
+        "sha256": "0b947d368c387569ddaa299b2d2921e26c635c7a1a68160057f0645802f27b9e"
+      },
+      {
+        "path": "TreeData/3_25/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25/sprites.lua",
+        "byteSize": 584482,
+        "sha256": "e62956fa62ab0a79b7e875ffe2c3a991baac70650babe2319a514cf6523acfc1"
+      }
+    ],
+    "3_25_alternate": [
+      {
+        "path": "TreeData/3_25_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_alternate/tree.lua",
+        "byteSize": 2716094,
+        "sha256": "f4c4145286fdc3b358e279b150747e3bfe6270f58b509ff91f501ce4719b885e"
+      },
+      {
+        "path": "TreeData/3_25_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_alternate/sprites.lua",
+        "byteSize": 598869,
+        "sha256": "f2c9033a43cb4c7d39587fdfe816018189cd5ec3706e0faacdd51a43890005fc"
+      }
+    ],
+    "3_25_ruthless": [
+      {
+        "path": "TreeData/3_25_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_ruthless/tree.lua",
+        "byteSize": 2696253,
+        "sha256": "3a6476eaa9776b5e91f51b6ef62aaeba6c2dd80b9c826ce90150e9bdc821a63f"
+      },
+      {
+        "path": "TreeData/3_25_ruthless/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_ruthless/sprites.lua",
+        "byteSize": 584482,
+        "sha256": "e62956fa62ab0a79b7e875ffe2c3a991baac70650babe2319a514cf6523acfc1"
+      }
+    ],
+    "3_25_ruthless_alternate": [
+      {
+        "path": "TreeData/3_25_ruthless_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_ruthless_alternate/tree.lua",
+        "byteSize": 2715997,
+        "sha256": "4a5e06f5ce308957d9c244f58cc9a9eb237f38dfc1105c4db122de4c2d684174"
+      },
+      {
+        "path": "TreeData/3_25_ruthless_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_25_ruthless_alternate/sprites.lua",
+        "byteSize": 598869,
+        "sha256": "f2c9033a43cb4c7d39587fdfe816018189cd5ec3706e0faacdd51a43890005fc"
+      }
+    ],
+    "3_26": [
+      {
+        "path": "TreeData/3_26/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26/tree.lua",
+        "byteSize": 2721195,
+        "sha256": "9751cbc9f9ce78164d5e88a8f2ff2ced72a79cf33e4b26a004d1816f6e2f3f0c"
+      },
+      {
+        "path": "TreeData/3_26/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26/sprites.lua",
+        "byteSize": 624181,
+        "sha256": "6d2374ab734478f30e08971dca549441c0746859cea5b23996e639c1a84de546"
+      }
+    ],
+    "3_26_alternate": [
+      {
+        "path": "TreeData/3_26_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_alternate/tree.lua",
+        "byteSize": 2715345,
+        "sha256": "a0a61a862c828049aa41cdf4c6b9ef14d0d60443bcd1f09ba28ce668b329a135"
+      },
+      {
+        "path": "TreeData/3_26_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_alternate/sprites.lua",
+        "byteSize": 624181,
+        "sha256": "6d2374ab734478f30e08971dca549441c0746859cea5b23996e639c1a84de546"
+      }
+    ],
+    "3_26_ruthless": [
+      {
+        "path": "TreeData/3_26_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_ruthless/tree.lua",
+        "byteSize": 2710953,
+        "sha256": "c7b643fc266b1ec6fb83d060e2a9cd9e2603984836d94834ea443201a3728023"
+      },
+      {
+        "path": "TreeData/3_26_ruthless/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_ruthless/sprites.lua",
+        "byteSize": 624181,
+        "sha256": "6d2374ab734478f30e08971dca549441c0746859cea5b23996e639c1a84de546"
+      }
+    ],
+    "3_26_ruthless_alternate": [
+      {
+        "path": "TreeData/3_26_ruthless_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_ruthless_alternate/tree.lua",
+        "byteSize": 2715248,
+        "sha256": "bf384fd17e1b8f458486bbd63985ed4e0fb489c5f2039e4ff8201ae85e0c13a8"
+      },
+      {
+        "path": "TreeData/3_26_ruthless_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_26_ruthless_alternate/sprites.lua",
+        "byteSize": 624181,
+        "sha256": "6d2374ab734478f30e08971dca549441c0746859cea5b23996e639c1a84de546"
+      }
+    ],
+    "3_27": [
+      {
+        "path": "TreeData/3_27/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27/tree.lua",
+        "byteSize": 2826203,
+        "sha256": "688f15413026b36dbbaaf9cc995dd4215ec22c17afd695e4463088e9a0671267"
+      },
+      {
+        "path": "TreeData/3_27/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27/sprites.lua",
+        "byteSize": 670603,
+        "sha256": "68bc4ec913f8ed027d475a471d8f65fd1dac59d8083d54af7b3415d707f93064"
+      }
+    ],
+    "3_27_alternate": [
+      {
+        "path": "TreeData/3_27_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_alternate/tree.lua",
+        "byteSize": 2833015,
+        "sha256": "33691c786e7bde31468c67bd0680e38edb724e7221629932217341c61b90f5e2"
+      },
+      {
+        "path": "TreeData/3_27_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_alternate/sprites.lua",
+        "byteSize": 670603,
+        "sha256": "6e764da76b8e61ff3ad186cffca1b3bb2f5e333008806e74adb347103f01be87"
+      }
+    ],
+    "3_27_ruthless": [
+      {
+        "path": "TreeData/3_27_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_ruthless/tree.lua",
+        "byteSize": 2816789,
+        "sha256": "3b41bfeaa17810428fd415294804dd27c0b1d854f9a61fc3c628ce4f1285f619"
+      },
+      {
+        "path": "TreeData/3_27_ruthless/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_ruthless/sprites.lua",
+        "byteSize": 670603,
+        "sha256": "68bc4ec913f8ed027d475a471d8f65fd1dac59d8083d54af7b3415d707f93064"
+      }
+    ],
+    "3_27_ruthless_alternate": [
+      {
+        "path": "TreeData/3_27_ruthless_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_ruthless_alternate/tree.lua",
+        "byteSize": 2832918,
+        "sha256": "408003e4f4e53c96e25fbecb641089c4005ad74f44b6530ab3f0cd94ed936972"
+      },
+      {
+        "path": "TreeData/3_27_ruthless_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_27_ruthless_alternate/sprites.lua",
+        "byteSize": 670603,
+        "sha256": "6e764da76b8e61ff3ad186cffca1b3bb2f5e333008806e74adb347103f01be87"
+      }
+    ],
+    "3_28": [
+      {
+        "path": "TreeData/3_28/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28/tree.lua",
+        "byteSize": 2874542,
+        "sha256": "a1894510f90f42975af6ab2fc9a6735304aae5a6069690eec6875787c54d7aea"
+      },
+      {
+        "path": "TreeData/3_28/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28/sprites.lua",
+        "byteSize": 697494,
+        "sha256": "62c8fb711ba3e5537e286d74f79546a7d81d55cd54abde1557d191d47ca492ea"
+      }
+    ],
+    "3_28_alternate": [
+      {
+        "path": "TreeData/3_28_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_alternate/tree.lua",
+        "byteSize": 2836251,
+        "sha256": "61c1b5258add6bc60b952d9352621bd4556757d7f5f818a4e02e42ee34fff363"
+      },
+      {
+        "path": "TreeData/3_28_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_alternate/sprites.lua",
+        "byteSize": 697494,
+        "sha256": "62c8fb711ba3e5537e286d74f79546a7d81d55cd54abde1557d191d47ca492ea"
+      }
+    ],
+    "3_28_ruthless": [
+      {
+        "path": "TreeData/3_28_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_ruthless/tree.lua",
+        "byteSize": 2864910,
+        "sha256": "ebbaec3016429f8f3da976a04190626c9652fc1a530514aef139db1dd98f2050"
+      },
+      {
+        "path": "TreeData/3_28_ruthless/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_ruthless/sprites.lua",
+        "byteSize": 697494,
+        "sha256": "62c8fb711ba3e5537e286d74f79546a7d81d55cd54abde1557d191d47ca492ea"
+      }
+    ],
+    "3_28_ruthless_alternate": [
+      {
+        "path": "TreeData/3_28_ruthless_alternate/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_ruthless_alternate/tree.lua",
+        "byteSize": 2836154,
+        "sha256": "15e2add9ea7bb529fb025f2c8646ae5e13ef5978a4d76861cc68060f659265dd"
+      },
+      {
+        "path": "TreeData/3_28_ruthless_alternate/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_28_ruthless_alternate/sprites.lua",
+        "byteSize": 697494,
+        "sha256": "62c8fb711ba3e5537e286d74f79546a7d81d55cd54abde1557d191d47ca492ea"
+      }
+    ],
+    "3_29": [],
+    "3_29_ruthless": [
+      {
+        "path": "TreeData/3_29_ruthless/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_29_ruthless/tree.lua",
+        "byteSize": 2913057,
+        "sha256": "18d9f9dea0b5d5941ce413aa93d5e04a4c683811522b47d779656d372327c216"
+      },
+      {
+        "path": "TreeData/3_29_ruthless/sprites.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_29_ruthless/sprites.lua",
+        "byteSize": 725556,
+        "sha256": "4e4352062c3e63a1e9bcb720faade885ab323938daef4b7a696734edbbbdffad"
+      }
+    ],
+    "3_6": [
+      {
+        "path": "TreeData/3_6/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_6/tree.lua",
+        "byteSize": 1528782,
+        "sha256": "e99fed389bec37ec0a8a3a6495ac65190cf318e9579a72efd05fb6c101229c7e"
+      }
+    ],
+    "3_7": [
+      {
+        "path": "TreeData/3_7/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_7/tree.lua",
+        "byteSize": 1650609,
+        "sha256": "25c56837834b08f10353d307d81bad0ead0d6670821d2098de4661d9749a948a"
+      }
+    ],
+    "3_8": [
+      {
+        "path": "TreeData/3_8/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_8/tree.lua",
+        "byteSize": 1709950,
+        "sha256": "57cdafea053fae6cbf4ef74c8efe1d4529ba6ed2c0698389ec40ca388de3b704"
+      }
+    ],
+    "3_9": [
+      {
+        "path": "TreeData/3_9/tree.lua",
+        "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/b32759ab0f31a1c8499a0d420cb0f0633d4fe478/src/TreeData/3_9/tree.lua",
+        "byteSize": 1729646,
+        "sha256": "30a5986e6c1c3f446204c15cf0634122c2dad31c1cd687dc3a5d13600cf5dd62"
+      }
+    ]
   }
 }

@@ -39,15 +39,14 @@ class CatalogApiTest {
     }
 
     @Test
-    void usesLatestByDefaultAndNeverMixesInNewerRecords() throws Exception {
+    void exposesOnlyTheLatestCatalog() throws Exception {
         mvc.perform(get("/api/search/passives").param("q", "Chaos Inoculation"))
                 .andExpect(jsonPath("$.returnObject[0].version").value("3.29"));
         for (String version : java.util.List.of("3.27", "3.28")) {
             mvc.perform(get("/api/search").param("q", "Chaos Inoculation").param("version", version))
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.returnObject[0].version").value(version));
+                    .andExpect(status().isNotFound());
             mvc.perform(get("/api/search/gems").param("q", "Fireball").param("version", version))
-                    .andExpect(jsonPath("$.returnObject").isEmpty());
+                    .andExpect(status().isNotFound());
         }
     }
 
@@ -80,7 +79,11 @@ class CatalogApiTest {
         mvc.perform(get("/api/game/gems/SkillGemFireball"))
                 .andExpect(jsonPath("$.returnObject.nameEn").value("Fireball"));
         mvc.perform(get("/api/game/versions"))
-                .andExpect(jsonPath("$.returnObject[3]").value("3.0"));
+                .andExpect(jsonPath("$.returnObject", hasSize(1)));
+        mvc.perform(get("/api/search").param("q", "Fireball").param("version", "3.0"))
+                .andExpect(status().isNotFound());
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM game_version WHERE game_version = '3.0'",
+                Integer.class)).isEqualTo(1);
     }
 
     @Test

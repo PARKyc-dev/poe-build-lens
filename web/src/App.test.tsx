@@ -2,6 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+vi.mock('./pob/treeVersions', async importOriginal => ({
+  ...await importOriginal<typeof import('./pob/treeVersions')>(),
+  getTreeVersions: async () => ['3_29', '3_27'],
+}))
+
 vi.mock('./pob/browserPob', () => ({
   inspectBuildInBrowser: vi.fn(async () => ({
     specs: [{ id: 1, title: 'Spec A' }],
@@ -102,6 +107,8 @@ vi.mock('./pob/browserPob', () => ({
 }))
 
 vi.mock('./api/analysis', () => ({
+  getGameVersions: vi.fn(async () => ['3.29', '3.28']),
+  searchGameData: vi.fn(async () => []),
   getAiUsage: vi.fn(async () => ({ used: 1, limit: 37 })),
   analyzeBuild: vi.fn(async () => ({
     gameVersion: '3.29',
@@ -191,7 +198,7 @@ vi.mock('./api/analysis', () => ({
 
 import App from './App'
 import { inspectBuildInBrowser } from './pob/browserPob'
-import { analyzeBuild, getAiUsage } from './api/analysis'
+import { analyzeBuild, getAiUsage, searchGameData } from './api/analysis'
 
 afterEach(() => {
   cleanup()
@@ -250,6 +257,32 @@ describe('build analysis', () => {
     expect(screen.queryByRole('heading', { name: 'PoB headless inspect' })).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Build analysis' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Analyze build' })).not.toBeInTheDocument()
+  })
+
+  it('defaults to the original tree and passes an explicit tree to PoB', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const select = screen.getByLabelText('빌드 트리 버전')
+    expect(select).toHaveValue('')
+    await screen.findByRole('option', { name: '3.27' })
+    await user.selectOptions(select, '3_27')
+    await user.type(screen.getByLabelText('검사할 PoB 코드, pobb.in 또는 XML'), 'build')
+    await user.click(screen.getByRole('button', { name: 'PoB 검사' }))
+    expect(inspectBuildInBrowser).toHaveBeenLastCalledWith('build', '3_27')
+    expect(await screen.findByText(/트리 3.27/)).toBeInTheDocument()
+  })
+
+  it('can search the latest catalog or a specific version', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: '게임 정보 검색' }))
+    await user.type(screen.getByRole('searchbox'), 'chaos')
+    const submit = screen.getByRole('button', { name: '검색' })
+    await user.click(submit)
+    expect(searchGameData).toHaveBeenLastCalledWith('chaos', { version: undefined })
+    await user.selectOptions(screen.getByLabelText('검색 버전'), '3.28')
+    await user.click(submit)
+    expect(searchGameData).toHaveBeenLastCalledWith('chaos', { version: '3.28' })
   })
 
   it('shows the current AI usage and server-configured limit', async () => {

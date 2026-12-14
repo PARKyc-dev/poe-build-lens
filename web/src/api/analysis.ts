@@ -45,6 +45,10 @@ export type AiUsage = {
   limit: number
 }
 
+export type DatabaseHealth = {
+  status: 'UP'
+}
+
 type ApiResponse<T> = {
   code: string
   message: string
@@ -61,7 +65,7 @@ async function readApiResponse<T>(response: Response): Promise<ApiResponse<T>> {
 }
 
 function normalizeGameVersion(version: string): string {
-  return version.replace(/^3_/, '3.')
+  return version.replace(/^(\d+)_/, '$1.')
 }
 
 export async function analyzeBuild(result: BrowserInspectResult): Promise<BuildAnalysisResult> {
@@ -74,6 +78,15 @@ export async function analyzeBuild(result: BrowserInspectResult): Promise<BuildA
     } satisfies BuildAnalysisRequest),
   })
   const payload = await readApiResponse<BuildAnalysisResult>(response)
+
+  if (!response.ok) throw new Error(payload.message)
+
+  return payload.returnObject
+}
+
+export async function getDatabaseHealth(): Promise<DatabaseHealth> {
+  const response = await fetch('/api/health/db')
+  const payload = await readApiResponse<DatabaseHealth>(response)
 
   if (!response.ok) throw new Error(payload.message)
 
@@ -96,4 +109,52 @@ export async function getPobbInBuild(id: string): Promise<string> {
   if (!response.ok) throw new Error(payload.message)
 
   return payload.returnObject
+}
+
+export type GameDataType = 'items' | 'gems' | 'passives' | 'modifiers'
+
+export type GameEntry = {
+  version: string
+  type: GameDataType
+  id: string
+  nameEn: string
+  nameKo: string | null
+  category: string
+  metadataId: string | null
+  baseName: string | null
+  iconUrl: string | null
+  description: string | null
+  source: string
+}
+
+async function getCatalog<T>(url: string): Promise<T> {
+  const response = await fetch(url)
+  const payload = await readApiResponse<T>(response)
+  if (!response.ok) throw new Error(payload.message)
+  return payload.returnObject
+}
+
+export function getGameVersions() {
+  return getCatalog<string[]>('/api/game/versions')
+}
+
+export function getGameEntry(type: GameDataType, id: string, version?: string) {
+  const query = version ? '?' + new URLSearchParams({ version }) : ''
+  return getCatalog<GameEntry>(`/api/game/${type}/${encodeURIComponent(id)}${query}`)
+}
+
+type SearchOptions = {
+  type?: GameDataType | 'autocomplete'
+  version?: string
+  category?: string
+  limit?: number
+}
+
+export function searchGameData(q: string, { type, version, category, limit }: SearchOptions = {}) {
+  const query = new URLSearchParams({ q })
+  if (version) query.set('version', version)
+  if (category) query.set('category', category)
+  if (limit !== undefined) query.set('limit', String(limit))
+  const path = type ? '/' + type : ''
+  return getCatalog<GameEntry[]>(`/api/search${path}?${query}`)
 }

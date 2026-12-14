@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { analyzeBuild, getAiUsage } from './analysis'
+import { analyzeBuild, getAiUsage, getDatabaseHealth } from './analysis'
 import type { BrowserInspectResult } from '../pob/browserPob'
 
 const inspectedFireball: BrowserInspectResult = {
@@ -56,6 +56,13 @@ describe('analyzeBuild', () => {
       }),
     })
   })
+  it('sends the version of the converted tree for older builds', async () => {
+    const request = vi.fn().mockResolvedValue(Response.json({ returnObject: {} }))
+    vi.stubGlobal('fetch', request)
+    await analyzeBuild({ ...inspectedFireball, tree: { ...inspectedFireball.tree, version: '2_6' } })
+    expect(JSON.parse(request.mock.calls[0][1].body).gameVersion).toBe('2.6')
+  })
+
   it('preserves skill mechanics and calculation assumptions in the request', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ code: 'OK', returnObject: {} })))
     vi.stubGlobal('fetch', fetchMock)
@@ -99,4 +106,24 @@ describe('analyzeBuild', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/ai-usage')
   })
 
+})
+
+describe('getDatabaseHealth', () => {
+  it('reads the database status', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({
+      code: 'OK', message: 'SUCCESS', returnObject: { status: 'UP' },
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(getDatabaseHealth()).resolves.toEqual({ status: 'UP' })
+    expect(fetchMock).toHaveBeenCalledWith('/api/health/db')
+  })
+
+  it('reports the database error on HTTP 503', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
+      code: 'DB_UNAVAILABLE', message: '데이터베이스에 연결할 수 없습니다.',
+    }, { status: 503 })))
+
+    await expect(getDatabaseHealth()).rejects.toThrow('데이터베이스에 연결할 수 없습니다.')
+  })
 })

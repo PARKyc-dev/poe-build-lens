@@ -7,6 +7,8 @@ import { analyzeBuild, getAiUsage } from './api/analysis'
 import type { AiUsage, BuildAnalysisResult } from './api/analysis'
 import { inspectBuildInBrowser } from './pob/browserPob'
 import type { BrowserInspectResult } from './pob/browserPob'
+import { getTreeVersions, treeLabel } from './pob/treeVersions'
+import { GameSearch } from './search/GameSearch'
 import './styles.css'
 import './App.css'
 
@@ -38,6 +40,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 }
 
 function BuildAnalysisApp() {
+  const [searching, setSearching] = useState(false)
+  const [treeVersions, setTreeVersions] = useState<string[] | null>(null)
+  const [treeVersion, setTreeVersion] = useState('')
   const [inspectInput, setInspectInput] = useState('')
   const [inspectResult, setInspectResult] = useState<BrowserInspectResult | null>(null)
   const [analysisResult, setAnalysisResult] = useState<BuildAnalysisResult | null>(null)
@@ -56,6 +61,7 @@ function BuildAnalysisApp() {
 
   useEffect(() => {
     void refreshAiUsage()
+    getTreeVersions().then(setTreeVersions).catch(() => setTreeVersions([]))
   }, [])
 
   async function inspect(event: React.FormEvent<HTMLFormElement>) {
@@ -64,7 +70,7 @@ function BuildAnalysisApp() {
     setInspectError(null)
     setAnalysisResult(null)
     try {
-      const result = await inspectBuildInBrowser(inspectInput)
+      const result = await inspectBuildInBrowser(inspectInput, treeVersion || undefined)
       const analysis = await analyzeBuild(result)
       setInspectResult(result)
       setAnalysisResult(analysis)
@@ -93,7 +99,7 @@ function BuildAnalysisApp() {
         <div className="hero-content">
           <p className="eyebrow">PATH OF BUILDING WORKBENCH</p>
           <h1>PoE <span>Lens</span></h1>
-          <p className="hero-copy">빌드 코드를 붙여 넣어 설정과 장비 구성을 확인하세요.</p>
+          <p className="hero-copy">{searching ? '장비, 젬, 패시브, 옵션을 버전별로 찾아보세요.' : '빌드 코드를 붙여 넣어 설정과 장비 구성을 확인하세요.'}</p>
         </div>
         <div className={`engine-status is-${workerStatus}`} aria-label={`PoB 엔진 상태: ${workerStatusDescription[workerStatus]}`} aria-live="polite">
           <span className="status-dot" />
@@ -105,8 +111,21 @@ function BuildAnalysisApp() {
         {aiUsage && <p className="ai-usage" aria-label="오늘 AI 분석 사용량">AI 분석 사용량 <strong>{aiUsage.used}/{aiUsage.limit}</strong></p>}
       </header>
 
-      <section className="inspect-search" aria-label="PoB 검사">
+      <div className="mode-switch">
+        <button aria-pressed={!searching} onClick={() => setSearching(false)}>빌드 분석</button>
+        <button aria-pressed={searching} onClick={() => setSearching(true)}>게임 정보 검색</button>
+      </div>
+      {searching ? <GameSearch /> : <section className="inspect-search" aria-label="PoB 검사">
         <form onSubmit={inspect}>
+          <div className="version-row">
+            <label htmlFor="tree-version">빌드 트리 버전</label>
+            <select id="tree-version" value={treeVersion} onChange={event => setTreeVersion(event.target.value)}>
+              <option value="">기본 · PoB 원본</option>
+              {treeVersions?.map(value => <option key={value} value={value}>{treeLabel(value)}</option>)}
+            </select>
+          </div>
+          {treeVersions?.length === 0 && <small>트리 버전 목록을 불러오지 못했습니다.</small>}
+          {treeVersion && <small>패시브 트리만 변환합니다. 버전 차이로 일부 노드가 해제될 수 있으며 원본 코드는 유지됩니다.</small>}
           <label htmlFor="inspectPobXml">검사할 PoB 코드, pobb.in 또는 XML</label>
           <textarea
             id="inspectPobXml"
@@ -122,7 +141,7 @@ function BuildAnalysisApp() {
         <div aria-live="polite">
           {inspectError && <p role="alert">{inspectError}</p>}
         </div>
-      </section>
+      </section>}
     </main></AppLayout>
   )
 }

@@ -984,11 +984,14 @@ local function activeJewelsFromXml(xmlText, requestedSpecId)
   return result
 end
 
-function inspectBuild(xmlText, specId)
+function inspectBuild(xmlText, specId, targetVersion)
   loadBuildFromXML(xmlText, "poe-lens-browser")
   activateEquippedFlasks()
   gemQualityTypes = qualityTypesFromXml(xmlText)
   if specId then build.treeTab:SetActiveSpec(specId) end
+  if targetVersion and build.spec.treeVersion ~= targetVersion then
+    build.treeTab:ConvertToVersion(targetVersion, true, false, true)
+  end
   wipeGlobalCache()
   build.buildFlag = true
   for _ = 1, 20 do

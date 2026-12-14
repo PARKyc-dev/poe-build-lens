@@ -8,6 +8,7 @@ import type { DetailTooltip } from './detailTooltip'
 import { DetailTooltipCard } from './DetailTooltipCard'
 import type { BuildAnalysisResult } from '../api/analysis'
 import type { BrowserInspectResult } from '../pob/browserPob'
+import { treeLabel } from '../pob/treeVersions'
 import './BuildPage.css'
 import './BuildDetailPage.css'
 
@@ -39,7 +40,7 @@ export function BuildDetailPage({ result, analysis, onNewInspection }: {
   const tooltipTop = tooltip ? Math.max(12, Math.min(tooltip.rect.top, window.innerHeight - 180)) : 0
 
   return <main className="build-detail" aria-label="빌드 상세">
-    <header className="detail-header"><div><p className="eyebrow">POE LENS · BUILD INSIGHT</p><h1>{result.activeSkillName ?? '분석 중인 빌드'} <span>Insight</span></h1><p className="detail-subtitle"><ActiveEntry values={result.specs} activeId={result.activeSpec} /> · PoB 헤드리스 분석</p></div><button type="button" className="secondary-button" onClick={onNewInspection}>새 빌드 검사</button></header>
+    <header className="detail-header"><div><p className="eyebrow">POE LENS · BUILD INSIGHT</p><h1>{result.activeSkillName ?? '분석 중인 빌드'} <span>Insight</span></h1><p className="detail-subtitle"><ActiveEntry values={result.specs} activeId={result.activeSpec} /> · 트리 {treeLabel(result.tree.version)} · PoB 헤드리스 분석</p></div><button type="button" className="secondary-button" onClick={onNewInspection}>새 빌드 검사</button></header>
     <div className="detail-grid">
       <section className="insight-panel" aria-labelledby="insight-title">
         <p className="section-kicker">BUILD INSIGHT</p><h2 id="insight-title">빌드 메커니즘 요약</h2>

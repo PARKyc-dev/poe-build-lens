@@ -4,8 +4,9 @@
 
 **AI는 복잡한 게임 메커니즘을 어디까지 정확하게 설명할 수 있을까, 그리고 신뢰할 수 있는 설명을 위해 시스템을 어떻게 설계해야 할까?**
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-6DB33F?logo=springboot&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-26-339933?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![Game](https://img.shields.io/badge/Path%20of%20Exile-1-8E2D2D)
@@ -52,22 +53,59 @@ PoE 1의 빌드는 스킬 하나만으로 결정되지 않습니다. 스킬 젬�
 - 총 DPS, 생명력, 에너지 보호막, 유효 생명력 표시
 - 활성 장비의 슬롯, 이름, 베이스, 희귀도, 옵션 표시
 - Fireball·Arc의 확인된 규칙을 바탕으로 핵심 메커니즘, 주의점, 강화 우선순위 표시
-- Spring Boot API에서 PoB XML·압축 코드 파싱 및 로컬 메커니즘 카탈로그 조회 제공
+- Spring Boot API에서 버전별 게임 정보 조회와 통합 검색 제공
 
-현재 로컬 카탈로그는 PoE 1 버전 `3.27`을 대상으로 하며, Fireball과 Arc의 초기 데이터만 포함합니다.
+### 버전 선택
+
+- **빌드 분석**은 기본적으로 PoB 원본의 활성 패시브 트리를 사용합니다. 다른 버전을 선택하면 브라우저에서 PoB의 트리 변환 기능을 실행한 뒤 다시 계산합니다. 변경된 노드가 해제될 수 있습니다. 원본 코드, 장비·젬 데이터, 계산 엔진은 바뀌지 않습니다.
+- **게임 정보 검색**은 기본적으로 DB의 최신 카탈로그를 사용합니다. 현재 3.29는 장비 베이스·젬·패시브·명시 옵션을 지원하고, 3.27과 3.28은 패시브만 제공합니다. 과거 버전에서 검색 결과가 없어도 최신 버전의 정보를 섞지 않습니다.
+- `data/catalog/passive-only.json`에 과거 버전을 추가하면 데이터 생성 시 해당 PoB 트리에서 패시브 카탈로그를 추출합니다. 빌드 트리 선택 목록은 `web/public/pob/manifest.json`에서 읽습니다.
 
 ## 프로젝트 구조
 
 ```text
 poe-lens/
-├── web/       # React 화면, 브라우저 PoB Worker, PoB 자산 패커
-├── api/       # Spring Boot 분석 API와 로컬 메커니즘 카탈로그
-├── worker/    # 향후 확장을 위한 빈 예약 영역
-├── docs/      # PoB 분석 방향과 프로젝트 맥락
-└── memory/    # 작업 상태와 장기 결정 기록
+├── web/       # React 화면, 브라우저 PoB 엔진과 자산 패커
+├── api/       # Spring Boot 분석, 게임 정보 조회, 검색 API
+├── worker/    # 로컬 원본을 공통 카탈로그로 변환하는 배치 작업
+└── data/      # 입력 자료, 생성 스크립트, 버전별 카탈로그와 PoB 예제
 ```
 
-`web`은 브라우저에서 PoB를 실행하고 계산 결과와 인사이트를 표시합니다. `api`는 PoB 입력 파싱과 검토된 로컬 메커니즘 카탈로그를 제공하는 독립 서비스입니다. 브라우저 PoB 엔진의 원본 버전 고정과 자산 생성 입력은 `web/pob/`에서 관리합니다.
+### 게임 데이터 갱신
+
+`web/pob/pob.lock`에서 브라우저 엔진 버전을 고정합니다. `worker/catalog.mjs`는
+`web/public/pob/manifest.json`의 체크섬으로 PoB 자산을 검증하고,
+`data/raw/assets/`의 기존 PoB·RePoE·PoEDB 이미지 자료와 결합합니다.
+장비 베이스, 젬, 패시브 노드, 명시 옵션(`ModExplicit`)을 수록합니다.
+한국어 검색 별칭은 `data/raw/aliases-ko.json`에 종류와 ID를 키로 등록합니다.
+
+웹 의존성을 설치한 상태에서 저장소 루트에서 실행합니다.
+
+```sh
+node worker/catalog.mjs
+node --test worker/catalog.test.mjs
+python3 -B -m unittest discover -s data/scripts
+```
+
+- 원본을 바꾸면 위 명령으로 재생성하고 두 산출물을 함께 반영합니다. 외부 사이트에는 접속하지 않습니다.
+- 웹은 `data/catalog/icons.json`만 번들에 포함합니다. 장비는 PoB 베이스명, 젬은 메타데이터 ID로 조회합니다.
+- API 빌드는 `data/catalog/<버전>/catalog.json`을 JAR에 포함합니다. 서버 시작 시 `game_version`과 `game_entry` 테이블을 생성하고 새 버전을 적재합니다. 체크섬이 바뀌면 해당 버전의 행만 트랜잭션 안에서 교체합니다. 카탈로그 수정은 입력 파일에 반영해야 다음 배포에도 유지됩니다.
+- `gamedata`가 데이터 조회를 담당합니다. `search`에서 입력을 검증한 후 `GameDataService`를 호출합니다. 웹 클라이언트는 `web/src/api/analysis.ts`에 있습니다.
+
+### 게임 정보 및 검색 API
+
+| GET 요청 예시 | 응답 내용 |
+| --- | --- |
+| `/api/game/versions` | 최신순 버전 목록 |
+| `/api/game/gems/SkillGemFireball?version=3.29` | 지정 버전의 젬 상세 정보 |
+| `/api/search?q=fire&limit=10` | 통합 검색 |
+| `/api/search/passives?q=chaos&version=3.28` | 특정 버전의 패시브 검색 |
+| `/api/search/items?q=boots&category=boots` | 장비 카테고리 필터 |
+| `/api/search/autocomplete?q=화염` | 이름 또는 ID의 시작 부분이 일치하는 항목 |
+
+상세 조회와 종류별 검색에는 `items`, `gems`, `passives`, `modifiers`를 사용합니다.
+검색 결과의 `type`과 `id`로 상세 조회할 수 있습니다. 버전을 생략하면 DB의 최신 버전을 사용합니다.
+검색어는 1~100자, 결과 수는 기본 20개이고 최대 100개입니다. 성공 응답은 공통 형식의 `returnObject`에 담깁니다.
 
 ## 설계 원칙
 

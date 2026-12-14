@@ -10,7 +10,7 @@ description = 'poe-lens'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -41,4 +41,11 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+tasks.named('processResources') {
+    from('../data/catalog') {
+        include '*/catalog.json'
+        into 'catalog'
+    }
 }

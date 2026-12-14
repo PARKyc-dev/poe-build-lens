@@ -1,7 +1,7 @@
-import gemAssets from '../assets-data/gems.json'
+import icons from '../../../data/catalog/icons.json'
 
-const images = gemAssets as Record<string, string>
+const images: Record<string, string> = icons.gems
 
 export function resolveGemImage(metadataId: string | undefined): string | null {
-  return metadataId ? images[metadataId] ?? null : null
+  return metadataId && Object.hasOwn(images, metadataId) ? images[metadataId] : null
 }

@@ -178,7 +178,7 @@ function getWorker() {
   return worker
 }
 
-export function inspectBuildInBrowser(input: string): Promise<BrowserInspectResult> {
+export function inspectBuildInBrowser(input: string, targetVersion?: string): Promise<BrowserInspectResult> {
   const requestId = nextRequestId++
   return new Promise((resolve, reject) => {
     const runtime = getWorker()
@@ -189,6 +189,6 @@ export function inspectBuildInBrowser(input: string): Promise<BrowserInspectResu
       else reject(new Error(data.message))
     }
     runtime.addEventListener('message', onMessage)
-    runtime.postMessage({ type: 'inspect', requestId, input })
+    runtime.postMessage({ type: 'inspect', requestId, input, targetVersion })
   })
 }

@@ -195,7 +195,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pob-root", type=Path, required=True)
     parser.add_argument("--repoe", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, default=Path("web/src/assets-data"))
+    parser.add_argument("--output-dir", type=Path, default=Path("data/raw/assets"))
     args = parser.parse_args()
 
     base_items = json.loads(args.repoe.read_text(encoding="utf-8"))

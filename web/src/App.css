@@ -18,10 +18,24 @@
 .ai-usage strong { margin-left: 0.35rem; color: #d9ad5a; font-variant-numeric: tabular-nums; }
 .inspect-search { width: min(100%, 48rem); margin: 0 auto; padding-top: 1rem; }
 .inspect-search form { gap: 0.8rem; }
-.inspect-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.inspect-search label[for="inspectPobXml"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .inspect-search textarea { min-height: 5rem; padding: 1rem 1.25rem; border-radius: 1.7rem; }
 .inspect-actions { display: flex; justify-content: center; gap: 0.65rem; }
 .inspect-search > div[aria-live] > .inspect-result { margin-top: 1.5rem; }
 .inspect-result section { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid rgb(175 194 211 / 12%); }
 .inspect-result h3 { color: #d9ad5a; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.03em; }
 @media (max-width: 760px) { .app-shell { width: min(100% - 1.25rem, 38rem); padding-top: 1.75rem; } .engine-status { min-width: 0; } .inspect-search { padding-top: 0; } }
+.mode-switch { display: flex; justify-content: center; gap: .4rem; margin-bottom: 1rem; }
+.mode-switch button { background: none; color: #aab7c7; border: 0; border-radius: 0; border-bottom: 2px solid transparent; box-shadow: none; }
+.mode-switch button[aria-pressed="true"] { border-color: #d9ad5a; color: #edcc89; }
+.game-search { width: min(100%, 48rem); margin: 0 auto; padding-top: 1rem; }
+.version-row, .query-row { display: flex; align-items: center; gap: .7rem; }
+.version-row { justify-content: space-between; }
+.version-row select, .query-row input { min-width: 0; color: #dce5e8; background: #091827; border: 1px solid #405873; border-radius: .45rem; padding: .65rem; font: inherit; font-size: .85rem; }
+.version-row select { max-width: 65%; }
+.query-row input { flex: 1; }
+.game-search small, .inspect-search small { color: #aab7c7; line-height: 1.5; }
+.game-search ul, .game-search p { margin-top: 1rem; padding-left: 0; }
+.game-search li { display: grid; grid-template-columns: 1fr auto; gap: .3rem; padding: .8rem 0; border-bottom: 1px solid #30445a; overflow-wrap: anywhere; }
+.game-search li strong { color: #edcc89; }
+.game-search li span { grid-column: 1 / -1; white-space: pre-line; }

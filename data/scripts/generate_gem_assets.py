@@ -23,7 +23,7 @@ def generate(base_items: dict[str, dict]) -> dict[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repoe", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=Path("web/src/assets-data/gems.json"))
+    parser.add_argument("--output", type=Path, default=Path("data/raw/assets/gems.json"))
     args = parser.parse_args()
 
     base_items = json.loads(args.repoe.read_text(encoding="utf-8"))

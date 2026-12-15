@@ -345,5 +345,122 @@
         "sha256": "685a802af21c1fad233601cd24f5525131db97f981d1dd804a224e82e6e83bb2"
       }
     }
+  },
+  "3_29": {
+    "commit": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478",
+    "files": {
+      "Data/Skills/act_dex.lua": {
+        "byteSize": 1663947,
+        "sha256": "edd5419a81adbcc17d447decdf7acdc81a5f2b38175003907a6d5ccf45d8cc2c"
+      },
+      "Data/Skills/act_int.lua": {
+        "byteSize": 1968674,
+        "sha256": "7caa98584900d11b50b174e853e562dfe2cf74a67a736b732054136d3606d4d2"
+      },
+      "Data/Skills/act_str.lua": {
+        "byteSize": 1137181,
+        "sha256": "48d5a6540423c3bb7e87f6d6e72c85524588462aa77dfdb18a377db1d26ef571"
+      },
+      "Data/Skills/sup_dex.lua": {
+        "byteSize": 351934,
+        "sha256": "46a620eb329dd3eca71e13ebf111c18c80ecd9e0973ab493e592eb5cafa945e5"
+      },
+      "Data/Skills/sup_int.lua": {
+        "byteSize": 477990,
+        "sha256": "a1c926b4e5abb756f1e49de2f22724b62e69a60e616f47d46592f4938f89cad1"
+      },
+      "Data/Skills/sup_str.lua": {
+        "byteSize": 360388,
+        "sha256": "467af89b235f3dac39aa60088116218dac19511a36809192901055c499a1736c"
+      },
+      "Data/Uniques/amulet.lua": {
+        "byteSize": 54077,
+        "sha256": "c65381adf47addcd0c62cf769e633d99e426fe83c571ed4a45d5d0298e97a349"
+      },
+      "Data/Uniques/axe.lua": {
+        "byteSize": 16093,
+        "sha256": "6fc996de4e209a1d3e62b658e20da1f88fa2ea88f57f9bd88de2a4055118ce3d"
+      },
+      "Data/Uniques/belt.lua": {
+        "byteSize": 39787,
+        "sha256": "72096736481cc7c69a9fc233f201fc2fec5034580a4c955f18576591701286b8"
+      },
+      "Data/Uniques/body.lua": {
+        "byteSize": 49526,
+        "sha256": "e81a5a9a41043d3c66dbb0873b2b58ffba2e47c75c56e18dc5fb020750129194"
+      },
+      "Data/Uniques/boots.lua": {
+        "byteSize": 40567,
+        "sha256": "4c3892f9a10d71c082778fe2aef872cd37cbf3c3245f6c0ed8f8c30a4ecc8139"
+      },
+      "Data/Uniques/bow.lua": {
+        "byteSize": 20799,
+        "sha256": "46d672b2a3fad677b9b083abf0067e63d6fa369645a4af2aa01604be763d5576"
+      },
+      "Data/Uniques/claw.lua": {
+        "byteSize": 13020,
+        "sha256": "99e441ac1ef34bc728978e45df2a9fa9bc203c93b80ce1d6cab72e08d4efd3b7"
+      },
+      "Data/Uniques/dagger.lua": {
+        "byteSize": 11892,
+        "sha256": "10267f86ee9d663a18b1829d7bd57265291ec9952a49ea603e944ed0b4e5b415"
+      },
+      "Data/Uniques/fishing.lua": {
+        "byteSize": 559,
+        "sha256": "da89db80334ee20f53ce4bb27ba427f8858cfa7c3d3660fec5afd4740a8347f5"
+      },
+      "Data/Uniques/flask.lua": {
+        "byteSize": 21759,
+        "sha256": "036f0917037aba13bf96bb7a67ed52a0dbf53d8f7cebcfa4743a2e8ae4cef5d8"
+      },
+      "Data/Uniques/gloves.lua": {
+        "byteSize": 39846,
+        "sha256": "54a613bcfdb37aa2aff2d40d29adeed87aed399c53f9dd01b14ca5766a82288d"
+      },
+      "Data/Uniques/graft.lua": {
+        "byteSize": 48,
+        "sha256": "fce873d9e292821c75cf9bdeefc0a438468777dcf23406f2e8e843b068eb4342"
+      },
+      "Data/Uniques/helmet.lua": {
+        "byteSize": 59697,
+        "sha256": "0501fb1cac9109277b05eb877489974ed56b6d663d0015779c7d1bf2c6223aac"
+      },
+      "Data/Uniques/jewel.lua": {
+        "byteSize": 65267,
+        "sha256": "df756545c1ecf52f2e8aecbe0683687e85ab8b1feeda517d0c78cd50cdc6ad70"
+      },
+      "Data/Uniques/mace.lua": {
+        "byteSize": 32562,
+        "sha256": "f8ce3f515927f6db0804feb7e9e58bddfae9f79859d44c05340ccf2b7209e6bb"
+      },
+      "Data/Uniques/quiver.lua": {
+        "byteSize": 13403,
+        "sha256": "8e1f9dd9d2ce0c040fac9875f2408aa0297b1ff3755b1c0831c7ee2bd08f6b8c"
+      },
+      "Data/Uniques/ring.lua": {
+        "byteSize": 71860,
+        "sha256": "2efe63989041e068585c7cb364bc2dedaf07f24af948773a38473519dd66aa1a"
+      },
+      "Data/Uniques/shield.lua": {
+        "byteSize": 43085,
+        "sha256": "784bb366b1787c4369248c87584132e7927cc007a7b4cf17f45fd05730c4e005"
+      },
+      "Data/Uniques/staff.lua": {
+        "byteSize": 27991,
+        "sha256": "ccc2d440d9f7571b0c06175249533d11f14d6cca9d1bf33398fdc75d3060132e"
+      },
+      "Data/Uniques/sword.lua": {
+        "byteSize": 35440,
+        "sha256": "d8b68da4fe8a336a6cace31e3d4cf423ad31d95cc75cab7706589cce1c3e066d"
+      },
+      "Data/Uniques/tincture.lua": {
+        "byteSize": 1746,
+        "sha256": "4fe13fc683c82d8b2b56e96e6ac6e5bbabc6b897c97308572008388328785345"
+      },
+      "Data/Uniques/wand.lua": {
+        "byteSize": 17049,
+        "sha256": "dfaa0f769cd2c1dab3e004a2a70695791c6133edecbfbe3580a89c84e1b62538"
+      }
+    }
   }
 }

@@ -2,6 +2,8 @@ package com.parkyc.poelens.search;
 
 import com.parkyc.poelens.gamedata.repository.CatalogImporter;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,12 +22,20 @@ class CatalogApiTest {
     @Autowired
     private MockMvc mvc;
 
+    @Value("classpath*:catalog/*/catalog.json")
+    private Resource[] catalogs;
+
+    private String packagedVersion() throws Exception {
+        assertThat(catalogs).hasSize(1);
+        return catalogs[0].getFile().getParentFile().getName();
+    }
+
     @Test
     void readsVersionedDetailsFromThePackagedCatalog() throws Exception {
         mvc.perform(get("/api/game/versions"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.returnObject[0]").value("3.29"));
-        mvc.perform(get("/api/game/gems/SkillGemFireball").param("version", "3.29"))
+                .andExpect(jsonPath("$.returnObject[0]").value(packagedVersion()));
+        mvc.perform(get("/api/game/gems/SkillGemFireball").param("version", packagedVersion()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.returnObject.nameEn").value("Fireball"))
                 .andExpect(jsonPath("$.returnObject.metadataId").value("Metadata/Items/Gems/SkillGemFireball"))
@@ -41,8 +51,8 @@ class CatalogApiTest {
     @Test
     void exposesOnlyTheLatestCatalog() throws Exception {
         mvc.perform(get("/api/search/passives").param("q", "Chaos Inoculation"))
-                .andExpect(jsonPath("$.returnObject[0].version").value("3.29"));
-        for (String version : java.util.List.of("3.27", "3.28")) {
+                .andExpect(jsonPath("$.returnObject[0].version").value(packagedVersion()));
+        for (String version : java.util.List.of("3.27", "3.28", "3.29")) {
             mvc.perform(get("/api/search").param("q", "Chaos Inoculation").param("version", version))
                     .andExpect(status().isNotFound());
             mvc.perform(get("/api/search/gems").param("q", "Fireball").param("version", version))
@@ -74,7 +84,7 @@ class CatalogApiTest {
         assertThat(jdbc.queryForObject("SELECT name_en FROM game_entry WHERE entry_id = 'SkillGemFireball'",
                 String.class)).isEqualTo("sentinel");
 
-        jdbc.update("UPDATE game_version SET checksum = 'changed' WHERE game_version = '3.29'");
+        jdbc.update("UPDATE game_version SET checksum = 'changed' WHERE game_version = ?", packagedVersion());
         importer.run(null);
         mvc.perform(get("/api/game/gems/SkillGemFireball"))
                 .andExpect(jsonPath("$.returnObject.nameEn").value("Fireball"));

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+import pobLock from '../pob/pob.lock?raw'
 import { SaveBuild, SavedBuilds } from './build/SavedBuilds'
 import { refreshSnapshot, type Snapshot } from './build/snapshots'
 import { BuildDetailPage } from './build/BuildDetailPage'
@@ -131,7 +132,7 @@ function BuildAnalysisApp() {
           <span className="status-dot" />
           <div>
             <strong>{workerStatusLabel[workerStatus]}</strong>
-            <small>헤드리스 런타임 · v2.67.2</small>
+            <small>헤드리스 런타임 · {pobLock.match(/^POB_TAG=(.+)$/m)?.[1]}</small>
           </div>
         </div>
         {aiUsage && <p className="ai-usage" aria-label="오늘 AI 분석 사용량">AI 분석 사용량 <strong>{aiUsage.used}/{aiUsage.limit}</strong></p>}

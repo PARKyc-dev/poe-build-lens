@@ -2,14 +2,15 @@ import { createHash } from 'node:crypto'
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { latestTree as readLatestTree } from './pob-maintenance.mjs'
 import { zipSync } from 'fflate'
 
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const pobRoot = process.argv[2] ?? join(webRoot, 'pob/.cache/PathOfBuilding')
-const outputRoot = join(webRoot, 'public/pob')
-const lock = Object.fromEntries((await readFile(join(webRoot, 'pob/pob.lock'), 'utf8'))
+const outputRoot = process.argv[3] ?? join(webRoot, 'public/pob')
+const lock = Object.fromEntries((await readFile(process.argv[2] ?? join(webRoot, 'pob/pob.lock'), 'utf8'))
   .trim().split('\n').map((line) => line.split('=')))
-const latestTree = '3_29'
+const pobRoot = join(webRoot, 'pob/.cache', lock.POB_COMMIT)
+const latestTree = readLatestTree(await readFile(join(pobRoot, 'src/GameVersions.lua'), 'utf8'))
 
 async function filesAt(root, current = root) {
   const entries = await readdir(current, { withFileTypes: true })

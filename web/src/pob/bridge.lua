@@ -37,6 +37,10 @@ bit = bit or {
   end,
 }
 
+-- This desktop trade popup uses extended Lua syntax unsupported by Wasmoon.
+-- Headless analysis never opens it.
+package.preload["Classes.CompareBuySimilar"] = function() return {} end
+
 package.preload["lua-utf8"] = function()
   return {
     find = string.find,

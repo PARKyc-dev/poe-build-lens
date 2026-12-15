@@ -6,15 +6,17 @@ import { unzipSync, unzlibSync, strFromU8 } from 'fflate'
 import { LuaFactory } from 'wasmoon'
 
 const webRoot = process.cwd()
+const assets = process.env.POB_STAGE ? `${process.env.POB_STAGE}/web/public/pob` : `${webRoot}/public/pob`
+const { latestTree } = JSON.parse(await readFile(`${assets}/manifest.json`, 'utf8'))
 
-async function mountArchive(factory: LuaFactory, relativePath: string) {
-  const archive = unzipSync(await readFile(`${webRoot}/${relativePath}`))
+async function mountArchive(factory: LuaFactory, path: string) {
+  const archive = unzipSync(await readFile(path))
   await Promise.all(Object.entries(archive).map(([path, content]) => factory.mountFile(path, content)))
 }
 
 async function inspectFixture(name: string, transform?: (xml: string) => string, target?: string) {
   const factory = new LuaFactory(`${webRoot}/node_modules/wasmoon/dist/glue.wasm`)
-  await mountArchive(factory, 'public/pob/core.zip')
+  await mountArchive(factory, `${assets}/core.zip`)
   const fixture = unzipSync(await readFile(`${webRoot}/pob/fixtures/3_13.zip`))
   await factory.mountFile('TreeData/3_13/tree.lua', fixture['TreeData/3_13/tree.lua'])
   await factory.mountFile('bridge.lua', await readFile(`${webRoot}/src/pob/bridge.lua`))
@@ -33,7 +35,8 @@ async function inspectFixture(name: string, transform?: (xml: string) => string,
 describe('PoB BuildFacts bridge', () => {
   it('provides RF mechanics, effective supports and operation conditions from the supplied build', async () => {
     const factory = new LuaFactory(`${webRoot}/node_modules/wasmoon/dist/glue.wasm`)
-    await mountArchive(factory, 'public/pob/core.zip')
+    await mountArchive(factory, `${assets}/core.zip`)
+    await mountArchive(factory, 'pob/fixtures/3_29.zip')
     await factory.mountFile('bridge.lua', await readFile(`${webRoot}/src/pob/bridge.lua`))
     const runtime = await factory.createEngine({ functionTimeout: 20_000 })
     try {
@@ -65,9 +68,9 @@ describe('PoB BuildFacts bridge', () => {
   }, 60_000)
 
   it('converts the active tree with PoB before calculating the build', async () => {
-    const result = await inspectFixture('OccVortex', undefined, '3_29')
+    const result = await inspectFixture('OccVortex', undefined, latestTree)
     expect(result.originalVersion).toBe('3_13')
-    expect(result.tree.version).toBe('3_29')
+    expect(result.tree.version).toBe(latestTree)
     expect(result.tree.nodes.length).toBeGreaterThan(0)
     expect(result.buildFacts.skills.length).toBeGreaterThan(0)
   }, 60_000)

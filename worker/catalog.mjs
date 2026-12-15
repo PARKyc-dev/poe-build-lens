@@ -11,7 +11,8 @@ const { LuaFactory } = require('wasmoon')
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path))
 const json = path => JSON.parse(read(path))
-const manifest = json('web/public/pob/manifest.json')
+const output = process.env.POB_STAGE ?? root
+const manifest = json(resolve(output, 'web/public/pob/manifest.json'))
 const tree = manifest.latestTree
 const version = tree.replace('_', '.')
 const aliases = json('data/raw/aliases-ko.json')
@@ -20,7 +21,7 @@ const ids = new Set()
 const icons = { items: {}, gems: {} }
 
 function archive(asset) {
-  const bytes = read('web/public' + asset.url)
+  const bytes = read(resolve(output, 'web/public' + asset.url))
   if (createHash('sha256').update(bytes).digest('hex') !== asset.sha256) {
     throw new Error('PoB checksum mismatch: ' + asset.url)
   }
@@ -105,7 +106,7 @@ for (const key of Object.keys(aliases)) {
   if (!ids.has(key)) throw new Error('Unknown alias: ' + key)
 }
 
-const dir = resolve(root, 'data/catalog')
+const dir = resolve(output, 'data/catalog')
 function publish(file, contents) {
   if (process.argv.includes('--check')) {
     if (readFileSync(file, 'utf8') !== contents) throw new Error('Outdated catalog: ' + file)
